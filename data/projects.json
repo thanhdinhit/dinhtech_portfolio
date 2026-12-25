@@ -1,0 +1,229 @@
+[
+  {
+    "id": "garden",
+    "name": "Nhà kính tự vận hành",
+    "sample": true,
+    "body": "Cảm biến đất và khí hậu gửi dữ liệu qua LoRa về gateway. Hệ thống tưới, châm phân, kéo lưới theo ngưỡng riêng của từng khu và duy trì hoạt động khi mất Internet.",
+    "problem": "Vườn có nhiều khu trồng cách xa nhau, sóng Wi-Fi không phủ hết. Tưới theo giờ cố định khiến khu thừa nước, khu thiếu nước, và cả hệ thống đứng lại khi mất Internet.",
+    "solution": [
+      "Mỗi khu có một node chạy pin đo độ ẩm đất, nhiệt độ, ánh sáng và gửi số liệu về gateway qua LoRa.",
+      "Ngưỡng tưới, châm phân và kéo lưới đặt riêng cho từng khu, lưu ngay tại gateway nên vẫn chạy khi mất mạng.",
+      "Bơm có giới hạn thời gian chạy và tự ngắt khi cảm biến mất tín hiệu, tránh ngập vườn.",
+      "App điện thoại cho xem biểu đồ, nhận cảnh báo và chuyển sang điều khiển tay."
+    ],
+    "made": "Mạch node chạy pin, firmware, gateway, app điện thoại",
+    "result": "",
+    "year": "",
+    "fields": [ "IoT", "Tự động hoá", "Phần cứng" ],
+    "stack": [ "ESP32-S3", "LoRa", "MQTT", "Flutter", "TimescaleDB" ],
+    "scene": "garden",
+    "image": "",
+    "links": [
+      { "type": "web", "url": "https://example.com/nha-kinh/web" },
+      { "type": "video", "url": "https://example.com/nha-kinh/video" }
+    ]
+  },
+  {
+    "id": "line",
+    "name": "Giám sát dây chuyền đóng gói",
+    "sample": true,
+    "body": "Trạng thái máy, sản lượng và lý do dừng được thu thập từ PLC, hiển thị hiệu suất từng ca trên màn hình trung tâm của xưởng.",
+    "problem": "Sản lượng và lý do dừng máy được ghi tay cuối ca, nên số liệu đến chậm và khó biết máy nào đang làm chậm cả dây chuyền.",
+    "solution": [
+      "Trạng thái máy và bộ đếm được đọc trực tiếp từ PLC qua OPC UA.",
+      "Khi máy dừng, người vận hành chọn lý do trên màn hình cạnh máy. Danh sách lý do do xưởng tự đặt.",
+      "Máy chủ đặt trong xưởng, lưu đệm khi mạng gián đoạn rồi ghi bù.",
+      "Màn hình trung tâm hiện hiệu suất từng ca và những lý do dừng nhiều nhất."
+    ],
+    "made": "Chương trình PLC, máy chủ thu thập, dashboard web",
+    "result": "",
+    "year": "",
+    "fields": [ "Tự động hoá", "Phần mềm" ],
+    "stack": [ "S7-1200", "OPC UA", "Node.js", "Next.js", "PostgreSQL" ],
+    "scene": "line",
+    "image": "",
+    "links": [ { "type": "web", "url": "https://example.com/day-chuyen/web" } ]
+  },
+  {
+    "id": "home",
+    "name": "Bộ điều khiển nhà thông minh",
+    "sample": true,
+    "body": "Chiếu sáng, rèm và an ninh điều khiển tại chỗ, không phụ thuộc đám mây. Chạm vào từng phòng trong hình để bật tắt đèn.",
+    "problem": "Nhiều bộ nhà thông minh phụ thuộc máy chủ của hãng: mất Internet là không điều khiển được đèn, và thiết bị của các hãng khó dùng chung.",
+    "solution": [
+      "Mạch công tắc đặt vừa hộp âm tường, vẫn bấm tay được như công tắc thường.",
+      "Mọi kịch bản chạy trên bộ điều khiển trong nhà. Internet chỉ cần khi điều khiển từ xa.",
+      "Cảm biến chạy pin dùng Zigbee, thiết bị có nguồn dùng Wi-Fi, tất cả gom về Home Assistant.",
+      "Firmware cập nhật qua mạng và tự quay lại bản cũ khi cập nhật lỗi."
+    ],
+    "made": "Mạch công tắc, firmware, tích hợp",
+    "result": "",
+    "year": "",
+    "fields": [ "IoT", "Phần cứng" ],
+    "stack": [ "ESP32-C3", "Zigbee", "ESPHome", "Home Assistant" ],
+    "scene": "home",
+    "image": "",
+    "links": [
+      { "type": "github", "url": "https://example.com/nha-thong-minh/ma-nguon" },
+      { "type": "drive", "url": "https://example.com/nha-thong-minh/ho-so" }
+    ]
+  },
+  {
+    "id": "aoi",
+    "name": "Thị giác máy kiểm tra mối hàn",
+    "sample": true,
+    "body": "Bo mạch được chụp ngay sau lò hàn. Mô hình khoanh vùng mối hàn thiếu thiếc hoặc chập chân và chuyển thông tin đến trạm sửa.",
+    "problem": "Kiểm tra mối hàn bằng mắt phụ thuộc sự tập trung của từng người. Lỗi nhỏ dễ lọt sang công đoạn sau, nơi sửa tốn kém hơn.",
+    "solution": [
+      "Camera và đèn vòng gắn cố định để mọi bo mạch được chụp cùng góc, cùng độ sáng.",
+      "Mô hình học từ ảnh của chính dây chuyền, gồm các lỗi thiếu thiếc, chập chân và lệch linh kiện.",
+      "Vùng nghi ngờ được khoanh lại để người kiểm tra xác nhận. Kết quả xác nhận dùng cho lần huấn luyện sau.",
+      "Ảnh được xử lý ngay trên Jetson cạnh máy, không rời khỏi xưởng."
+    ],
+    "made": "Bộ dữ liệu, huấn luyện, phần mềm trạm",
+    "result": "",
+    "year": "",
+    "fields": [ "AI", "Tự động hoá" ],
+    "stack": [ "Python", "YOLO", "OpenCV", "Jetson", "PySide" ],
+    "scene": "aoi",
+    "image": "",
+    "links": [
+      { "type": "github", "url": "https://example.com/kiem-tra-moi-han/ma-nguon" },
+      { "type": "video", "url": "https://example.com/kiem-tra-moi-han/video" }
+    ]
+  },
+  {
+    "id": "docs",
+    "name": "Trợ lý tri thức nội bộ",
+    "sample": true,
+    "body": "Hỏi đáp bằng tiếng Việt trên quy trình, datasheet và hợp đồng của doanh nghiệp. Mỗi câu trả lời kèm trích dẫn đến đúng trang.",
+    "problem": "Quy trình, datasheet và hợp đồng nằm rải rác trong nhiều thư mục. Nhân viên mới phải hỏi người cũ, còn câu trả lời thì mỗi người một kiểu.",
+    "solution": [
+      "Tài liệu được tách theo đề mục và lập chỉ mục, giữ nguyên số trang để trích dẫn.",
+      "Hệ thống tìm các đoạn liên quan trước, rồi mô hình ngôn ngữ chỉ trả lời dựa trên những đoạn đó.",
+      "Không tìm thấy căn cứ thì hệ thống nói rõ là không có, thay vì đoán.",
+      "Quyền xem theo phòng ban: tài liệu người hỏi không được mở thì cũng không xuất hiện trong câu trả lời."
+    ],
+    "made": "Xử lý tài liệu, tìm kiếm, giao diện web",
+    "result": "",
+    "year": "",
+    "fields": [ "AI", "Phần mềm" ],
+    "stack": [ "Claude API", "RAG", "pgvector", "FastAPI", "Next.js" ],
+    "scene": "docs",
+    "image": "",
+    "links": [ { "type": "web", "url": "https://example.com/tro-ly-tri-thuc/web" } ]
+  },
+  {
+    "id": "flash",
+    "name": "Trạm nạp firmware hàng loạt",
+    "sample": true,
+    "body": "Nhiều bo mạch được nhận diện, nạp, kiểm tra và in tem sê-ri cùng lúc. Một mã nguồn vận hành trên Windows, Linux và macOS.",
+    "problem": "Nạp từng bo mạch bằng tay chậm và dễ nhầm phiên bản firmware. Khi có lỗi thì khó truy lại bo nào đã nạp bản nào.",
+    "solution": [
+      "Phần mềm tự nhận cổng vừa cắm, nạp song song nhiều bo rồi đọc lại để đối chiếu.",
+      "Sau khi nạp, mỗi bo tự kiểm tra nguồn, cảm biến và sóng. Đạt hết mới được in tem.",
+      "Số sê-ri, phiên bản firmware và kết quả kiểm tra được lưu lại để tra cứu về sau."
+    ],
+    "made": "App desktop, đồ gá nạp, giao thức kiểm tra",
+    "result": "",
+    "year": "",
+    "fields": [ "Phần mềm", "Phần cứng" ],
+    "stack": [ "Tauri", "Rust", "TypeScript", "esptool", "SQLite" ],
+    "scene": "flash",
+    "image": "",
+    "links": [
+      { "type": "github", "url": "https://example.com/nap-firmware/ma-nguon" },
+      { "type": "drive", "label": "Bộ cài", "url": "https://example.com/nap-firmware/bo-cai" }
+    ]
+  },
+  {
+    "id": "meter",
+    "name": "Đồng hồ điện năng 3 pha",
+    "sample": true,
+    "body": "Thiết bị gắn ray trong tủ điện, đo dòng, áp và công suất từng pha, truyền số liệu qua RS-485 hoặc Wi-Fi.",
+    "problem": "Đồng hồ tổng chỉ cho biết điện năng tiêu thụ cả tháng, không chỉ ra lúc nào quá tải hay pha nào bị lệch.",
+    "solution": [
+      "PCB 4 lớp, phần đo điện áp lưới cách ly với phần xử lý và truyền thông.",
+      "Dòng, áp, công suất và hệ số công suất từng pha được đo bằng IC chuyên dụng.",
+      "Từng thiết bị được hiệu chuẩn với tải chuẩn, hệ số lưu ngay trong bộ nhớ của thiết bị.",
+      "Số liệu xuất qua Modbus RTU để nối với PLC, SCADA có sẵn, hoặc qua Wi-Fi về máy chủ."
+    ],
+    "made": "PCB 4 lớp có cách ly, firmware, hiệu chuẩn",
+    "result": "",
+    "year": "",
+    "fields": [ "Phần cứng", "IoT" ],
+    "stack": [ "STM32", "ADE7758", "Modbus RTU", "Altium Designer" ],
+    "scene": "meter",
+    "image": "",
+    "links": [ { "type": "drive", "label": "Hồ sơ thiết kế", "url": "https://example.com/dong-ho-dien/ho-so" } ]
+  },
+  {
+    "id": "robot",
+    "name": "Nền tảng robot STEM",
+    "sample": true,
+    "body": "Robot dò line và tránh vật, lập trình bằng khối lệnh hoặc Python. Thiết kế mô-đun, thay thế độc lập từng phần.",
+    "problem": "Robot dạy học thường là một khối kín: hỏng một phần phải thay cả bộ, và học sinh không thấy được bên trong hoạt động thế nào.",
+    "solution": [
+      "Cảm biến, động cơ và nguồn là các mô-đun rời, dùng đầu nối chống cắm ngược.",
+      "Học sinh mới bắt đầu dùng khối lệnh MakeCode, lớp lớn hơn chuyển sang MicroPython trên cùng phần cứng.",
+      "Khung in 3D, giáo viên tự in lại được chi tiết bị gãy.",
+      "Giáo trình chia theo buổi, mỗi buổi kết thúc bằng một thử thách chạy được."
+    ],
+    "made": "Mạch, khung in 3D, giáo trình",
+    "result": "",
+    "year": "",
+    "fields": [ "Robotics", "Phần cứng" ],
+    "stack": [ "micro:bit", "MakeCode", "MicroPython", "Fusion 360" ],
+    "scene": "robot",
+    "image": "",
+    "links": [
+      { "type": "drive", "label": "Giáo trình", "url": "https://example.com/robot-stem/giao-trinh" },
+      { "type": "github", "url": "https://example.com/robot-stem/ma-nguon" }
+    ]
+  },
+  {
+    "id": "invoice",
+    "name": "Đọc hoá đơn, xuất Excel",
+    "sample": true,
+    "body": "Ảnh chụp và bản scan được đọc từng dòng hàng, đối chiếu tổng tiền rồi ghi vào sổ Excel. Dòng nào chưa chắc chắn được đánh dấu để người kiểm tra lại.",
+    "problem": "Nhập hoá đơn bằng tay tốn thời gian và dễ gõ sai số tiền. OCR thông thường đọc được chữ nhưng không cho biết con số nào đáng ngờ.",
+    "solution": [
+      "Ảnh được nắn thẳng và khử bóng trước khi nhận dạng.",
+      "Từng dòng hàng được tách riêng. Phần mềm nhân lại đơn giá với số lượng, cộng lại tổng tiền rồi đối chiếu.",
+      "Dòng không khớp được tô màu, người kiểm tra chỉ cần xem những dòng này.",
+      "Kết quả ghi vào đúng mẫu sổ Excel đang dùng, kèm đường dẫn tới ảnh gốc."
+    ],
+    "made": "Xử lý ảnh, OCR, quy tắc đối chiếu, app desktop",
+    "result": "",
+    "year": "",
+    "fields": [ "AI", "Văn phòng", "Phần mềm" ],
+    "stack": [ "PaddleOCR", "OpenCV", "Claude API", "openpyxl", "PySide" ],
+    "scene": "invoice",
+    "image": "",
+    "links": [
+      { "type": "drive", "label": "Bản dùng thử", "url": "https://example.com/doc-hoa-don/ban-thu" },
+      { "type": "video", "url": "https://example.com/doc-hoa-don/video" }
+    ]
+  },
+  {
+    "id": "meeting",
+    "name": "Biên bản họp từ bản ghi âm",
+    "sample": true,
+    "body": "Bản ghi được khử ồn, tách người nói và chuyển thành văn bản. Kết quả là biên bản Word và slide tóm tắt theo đúng mẫu của đơn vị.",
+    "problem": "Người ghi biên bản vừa họp vừa viết nên dễ sót ý. Nghe lại bản ghi âm thì có khi lâu hơn cả cuộc họp.",
+    "solution": [
+      "Bản ghi được lọc ồn và tách từng người nói trước khi chuyển thành văn bản.",
+      "Nội dung được rút thành ba phần: quyết định, việc cần làm và thời hạn.",
+      "Mỗi ý trong biên bản kèm mốc thời gian để nghe lại đúng đoạn.",
+      "Kết quả xuất ra Word và PowerPoint theo mẫu của đơn vị, sửa tiếp được như tài liệu thường."
+    ],
+    "made": "Xử lý âm thanh, nhận dạng, tóm tắt, sinh tài liệu",
+    "result": "",
+    "year": "",
+    "fields": [ "AI", "Văn phòng" ],
+    "stack": [ "Whisper", "pyannote", "FFmpeg", "python-docx", "python-pptx" ],
+    "scene": "meeting",
+    "image": "",
+    "links": [ { "type": "video", "url": "https://example.com/bien-ban-hop/video" } ]
+  }
+]

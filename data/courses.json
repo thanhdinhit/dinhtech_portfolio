@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Robotics và STEM",
+    "who": "Học sinh, câu lạc bộ, giáo viên",
+    "topics": [
+      "Scratch, mBlock, micro:bit",
+      "Lắp robot, cảm biến, động cơ",
+      "Từ khối lệnh sang Python",
+      "Điều khiển PID, chuẩn bị thi đấu"
+    ]
+  },
+  {
+    "name": "Lập trình nhúng",
+    "who": "Sinh viên, kỹ sư mới",
+    "topics": [
+      "C cho vi điều khiển, thanh ghi, ngắt",
+      "STM32, ESP32, giao tiếp ngoại vi",
+      "FreeRTOS, quản lý bộ nhớ",
+      "Gỡ lỗi với logic analyzer"
+    ]
+  },
+  {
+    "name": "Thiết kế PCB",
+    "who": "Sinh viên, kỹ thuật viên",
+    "topics": [
+      "KiCad, Altium Designer",
+      "Schematic, layout, quy tắc thiết kế",
+      "Nguồn, nhiễu, nối đất",
+      "Đặt mạch, hàn và đo kiểm"
+    ]
+  },
+  {
+    "name": "IoT ứng dụng",
+    "who": "Sinh viên, đội kỹ thuật",
+    "topics": [
+      "MQTT, Wi-Fi, LoRa",
+      "Lưu trữ, dashboard thời gian thực",
+      "Bảo mật và cập nhật từ xa",
+      "Dự án cuối khoá có bo thật"
+    ]
+  },
+  {
+    "name": "Tin học văn phòng",
+    "who": "Doanh nghiệp, cơ quan, cá nhân",
+    "topics": [
+      "Excel: hàm, Pivot, Power Query",
+      "Báo cáo quản trị với Power BI",
+      "Word, PowerPoint chuẩn doanh nghiệp",
+      "Google Workspace, làm việc nhóm"
+    ]
+  },
+  {
+    "name": "AI và tự động hoá công việc",
+    "who": "Quản lý, nhân viên, giảng viên",
+    "topics": [
+      "Soạn thảo, tra cứu, tổng hợp với AI",
+      "Viết yêu cầu hiệu quả, kiểm chứng kết quả",
+      "Tự động hoá bằng Python, VBA",
+      "An toàn dữ liệu khi dùng AI"
+    ]
+  }
+]

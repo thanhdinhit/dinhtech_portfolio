@@ -1,0 +1,165 @@
+[
+  {
+    "name": "Phần cứng, nhúng",
+    "icon": "phan-cung",
+    "hue": "#ffc766",
+    "note": "Vẽ mạch, viết firmware và đo kiểm trên bo thật.",
+    "domain": "nhung",
+    "groups": [
+      {
+        "group": "Vi điều khiển",
+        "items": [ "ESP32", "ESP32-S3", "ESP8266", "STM32", "Arduino AVR", "RP2040", "nRF52", "Raspberry Pi", "Jetson" ]
+      },
+      {
+        "group": "Firmware",
+        "items": [ "ESP-IDF", "Arduino", "STM32 HAL", "FreeRTOS", "Zephyr", "PlatformIO", "MicroPython", "LVGL" ]
+      },
+      {
+        "group": "Thiết kế mạch, cơ khí",
+        "items": [ "Altium Designer", "KiCad", "EasyEDA", "LTspice", "Fusion 360", "In 3D" ]
+      }
+    ]
+  },
+  {
+    "name": "IoT, công nghiệp",
+    "icon": "iot",
+    "hue": "#2fe3ff",
+    "note": "Đưa dữ liệu từ cảm biến, máy móc về trung tâm và gửi lệnh trở lại.",
+    "domain": "iot",
+    "groups": [
+      {
+        "group": "Kết nối IoT",
+        "items": [ "MQTT", "Wi-Fi", "BLE", "LoRa", "Zigbee", "4G", "Home Assistant", "ESPHome", "Node-RED" ]
+      },
+      {
+        "group": "Bus và giao thức",
+        "items": [ "UART", "I2C", "SPI", "CAN", "RS-485", "USB", "Modbus RTU", "Modbus TCP", "OPC UA" ]
+      },
+      {
+        "group": "PLC, truyền động",
+        "items": [ "Siemens S7", "Mitsubishi FX", "TIA Portal", "GX Works", "WinCC", "HMI Weintek", "Biến tần", "Servo" ]
+      }
+    ]
+  },
+  {
+    "name": "Web, app, desktop",
+    "icon": "phan-mem",
+    "hue": "#8fa0ff",
+    "note": "Dashboard, trang quản trị, app điện thoại và công cụ trên máy tính.",
+    "domain": "phan-mem",
+    "groups": [
+      {
+        "group": "Ngôn ngữ",
+        "items": [
+          "C",
+          "C++",
+          "Python",
+          "TypeScript",
+          "JavaScript",
+          "C#",
+          "Dart",
+          "Java",
+          "SQL",
+          "Structured Text",
+          "Ladder",
+          "VBA",
+          "Bash",
+          "PowerShell"
+        ]
+      },
+      {
+        "group": "Web",
+        "items": [ "React", "Next.js", "Node.js", "NestJS", "FastAPI", "ASP.NET Core", "WebSocket", "Three.js" ]
+      },
+      { "group": "App, desktop", "items": [ "Flutter", "React Native", "Electron", "Tauri", "WPF", "Qt / PySide" ] }
+    ]
+  },
+  {
+    "name": "Dữ liệu, AI",
+    "icon": "ai",
+    "hue": "#c79bff",
+    "note": "Lưu trữ, phân tích, nhận diện hình ảnh và trợ lý tri thức.",
+    "domain": "ai",
+    "groups": [
+      {
+        "group": "Dữ liệu, hạ tầng",
+        "items": [
+          "PostgreSQL",
+          "TimescaleDB",
+          "InfluxDB",
+          "SQLite",
+          "Redis",
+          "Grafana",
+          "Docker",
+          "Linux",
+          "Nginx",
+          "GitHub Actions"
+        ]
+      },
+      {
+        "group": "AI",
+        "items": [
+          "Claude API",
+          "OpenAI API",
+          "RAG",
+          "pgvector",
+          "MCP",
+          "PyTorch",
+          "scikit-learn",
+          "TensorFlow Lite Micro",
+          "Ollama"
+        ]
+      },
+      {
+        "group": "Thị giác máy, ảnh",
+        "items": [ "OpenCV", "YOLO", "SAM", "ONNX Runtime", "TensorRT", "Pillow", "ImageMagick" ]
+      }
+    ]
+  },
+  {
+    "name": "Tài liệu, tự động hoá",
+    "icon": "van-phong",
+    "hue": "#9be86a",
+    "note": "Đọc giấy tờ, xử lý ghi âm và biến việc lặp lại thành một nút bấm.",
+    "domain": "tool",
+    "groups": [
+      {
+        "group": "Văn phòng",
+        "items": [
+          "Excel",
+          "Word",
+          "PowerPoint",
+          "Power Query",
+          "Power BI",
+          "Office Scripts",
+          "openpyxl",
+          "python-docx",
+          "python-pptx",
+          "Google Workspace"
+        ]
+      },
+      {
+        "group": "OCR, âm thanh",
+        "items": [ "PaddleOCR", "Tesseract", "VietOCR", "Whisper", "pyannote", "librosa", "FFmpeg" ]
+      },
+      {
+        "group": "Tự động hoá",
+        "items": [ "Playwright", "Selenium", "n8n", "Power Automate", "AutoHotkey", "PyInstaller", "Make" ]
+      }
+    ]
+  },
+  {
+    "name": "Nghiên cứu, STEM",
+    "icon": "nghien-cuu",
+    "hue": "#4ff5d8",
+    "note": "Mô phỏng, phân tích số liệu và công cụ cho lớp học.",
+    "domain": "nghien-cuu",
+    "groups": [
+      {
+        "group": "Nghiên cứu, mô phỏng",
+        "items": [ "MATLAB", "Simulink", "ROS 2", "Gazebo", "NumPy", "SciPy", "Jupyter", "LaTeX" ]
+      },
+      { "group": "Giáo dục STEM", "items": [ "micro:bit", "Scratch", "mBlock", "MakeCode", "Tinkercad" ] }
+    ]
+  }
+]

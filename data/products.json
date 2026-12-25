@@ -1,0 +1,46 @@
+[
+  {
+    "id": "kit-robot-do-line",
+    "name": "Bộ kit robot dò line",
+    "sample": true,
+    "kind": "Bộ kit STEM",
+    "body": "Mạch điều khiển, khung in 3D, cảm biến và tài liệu lắp ráp chia theo từng buổi học.",
+    "price": "Liên hệ báo giá",
+    "icon": "robotics",
+    "image": "",
+    "links": [ { "type": "drive", "label": "Tài liệu", "url": "https://example.com/kit-robot/tai-lieu" } ]
+  },
+  {
+    "id": "node-cam-bien-lora",
+    "name": "Node cảm biến LoRa",
+    "sample": true,
+    "kind": "Thiết bị IoT",
+    "body": "Đo độ ẩm đất, nhiệt độ và ánh sáng, chạy pin, gửi dữ liệu về gateway đặt trong vườn.",
+    "price": "Liên hệ báo giá",
+    "icon": "iot",
+    "image": "",
+    "links": [ { "type": "file", "label": "Thông số", "url": "https://example.com/node-lora/thong-so.pdf" } ]
+  },
+  {
+    "id": "tool-doc-hoa-don",
+    "name": "Tool đọc hoá đơn",
+    "sample": true,
+    "kind": "Phần mềm Windows",
+    "body": "Đọc ảnh chụp và bản scan, đối chiếu tổng tiền, ghi vào sổ Excel theo mẫu của bạn.",
+    "price": "Liên hệ báo giá",
+    "icon": "ocr",
+    "image": "",
+    "links": [ { "type": "drive", "label": "Bản dùng thử", "url": "https://example.com/tool-hoa-don/ban-thu" } ]
+  },
+  {
+    "id": "khoa-esp32",
+    "name": "Khoá học ESP32 thực hành",
+    "sample": true,
+    "kind": "Khoá học",
+    "body": "Từ đọc cảm biến đến dashboard trên điện thoại. Học viên giữ lại bo mạch sau khoá học.",
+    "price": "Liên hệ báo giá",
+    "icon": "dao-tao",
+    "image": "",
+    "links": []
+  }
+]

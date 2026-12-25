@@ -1,0 +1,92 @@
+{
+  "layers": [
+    {
+      "name": "Thu nhận",
+      "nodes": [
+        { "id": "sensor", "name": "Cảm biến", "domain": "phan-cung" },
+        { "id": "camera", "name": "Camera", "domain": "thi-giac" },
+        { "id": "paper", "name": "Giấy tờ", "domain": "ocr" },
+        { "id": "mic", "name": "Giọng nói", "domain": "am-thanh" }
+      ]
+    },
+    {
+      "name": "Xử lý",
+      "nodes": [
+        { "id": "mcu", "name": "Vi điều khiển", "domain": "nhung" },
+        { "id": "vision", "name": "Thị giác máy", "domain": "thi-giac" },
+        { "id": "ocr", "name": "OCR", "domain": "ocr" },
+        { "id": "speech", "name": "Nhận dạng tiếng nói", "domain": "am-thanh" }
+      ]
+    },
+    {
+      "name": "Điều phối",
+      "nodes": [
+        { "id": "gateway", "name": "Gateway IoT", "domain": "iot" },
+        { "id": "plc", "name": "PLC, tủ điện", "domain": "tu-dong-hoa" },
+        { "id": "bot", "name": "Tool tự động", "domain": "tool" },
+        { "id": "llm", "name": "Trợ lý AI", "domain": "ai" }
+      ]
+    },
+    {
+      "name": "Kết quả",
+      "nodes": [
+        { "id": "machine", "name": "Máy móc, robot", "domain": "robotics" },
+        { "id": "app", "name": "Dashboard, app", "domain": "phan-mem" },
+        { "id": "excel", "name": "Excel, báo cáo", "domain": "van-phong" },
+        { "id": "word", "name": "Word, slide", "domain": "van-phong" }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "Camera loại sản phẩm lỗi",
+      "body": "Camera chụp từng sản phẩm, thị giác máy phát hiện lỗi, PLC gạt ra khỏi chuyền và dashboard cập nhật tỉ lệ lỗi theo ca.",
+      "path": [
+        [ "camera" ],
+        [ "vision" ],
+        [ "plc" ],
+        [ "machine", "app" ]
+      ]
+    },
+    {
+      "name": "Hoá đơn giấy thành sổ Excel",
+      "body": "Hoá đơn được chụp hoặc scan, OCR đọc từng dòng, tool đối chiếu tổng tiền rồi ghi vào Excel và gửi báo cáo đúng giờ.",
+      "path": [
+        [ "paper" ],
+        [ "ocr" ],
+        [ "bot" ],
+        [ "excel" ]
+      ]
+    },
+    {
+      "name": "Ghi âm cuộc họp thành biên bản",
+      "body": "Bản ghi được khử ồn và chuyển thành văn bản, trợ lý AI rút ra quyết định và việc cần làm, kết quả là biên bản Word cùng slide tóm tắt.",
+      "path": [
+        [ "mic" ],
+        [ "speech" ],
+        [ "llm" ],
+        [ "word" ]
+      ]
+    },
+    {
+      "name": "Vườn tự tưới theo độ ẩm",
+      "body": "Cảm biến đo độ ẩm đất, vi điều khiển lọc nhiễu, gateway quyết định tại chỗ rồi bật bơm và hiển thị trên điện thoại.",
+      "path": [
+        [ "sensor" ],
+        [ "mcu" ],
+        [ "gateway" ],
+        [ "machine", "app" ]
+      ]
+    },
+    {
+      "name": "Thí nghiệm cho luận văn",
+      "body": "Thiết bị đo ghi tín hiệu đồng bộ, vi điều khiển và gateway đưa về kho dữ liệu, kết quả là bảng số liệu và biểu đồ cho bài viết.",
+      "path": [
+        [ "sensor", "camera" ],
+        [ "mcu", "vision" ],
+        [ "gateway" ],
+        [ "excel", "word" ]
+      ]
+    }
+  ]
+}

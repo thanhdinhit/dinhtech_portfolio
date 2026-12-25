@@ -1,0 +1,729 @@
+{
+  "scenes": [
+    {
+      "id": "phan-cung",
+      "label": "Phần cứng, PCB",
+      "title": "Thiết kế phần cứng, schematic và PCB",
+      "body": "Nguồn, tín hiệu và linh kiện được tính toán từ điều kiện vận hành thực tế. Mỗi bản mẫu đều được lắp ráp, đo kiểm và tinh chỉnh trước khi đưa vào sản xuất.",
+      "does": [
+        "Sơ đồ nguyên lý, PCB 2 đến 4 lớp",
+        "Nguồn xung, quản lý pin, cách ly",
+        "Hồ sơ sản xuất: Gerber, BOM, toạ độ linh kiện",
+        "Lắp mẫu, đo kiểm bằng oscilloscope"
+      ],
+      "bg": "#0a2740",
+      "hue": "#ffc766",
+      "field": "Phần cứng",
+      "groups": [
+        {
+          "name": "Thiết kế mạch",
+          "icon": "schematic",
+          "items": [
+            "Mạch vi điều khiển, cảm biến, giao tiếp",
+            "Mạch tương tự: khuếch đại, lọc, đo dòng áp",
+            "Nguồn buck, boost, LDO, sạc pin lithium",
+            "Cách ly, chống sét, chống ngược cực",
+            "Chọn linh kiện, tính toán, mô phỏng"
+          ]
+        },
+        {
+          "name": "Thiết kế PCB",
+          "icon": "phan-cung",
+          "items": [
+            "Schematic và layout 2 đến 4 lớp",
+            "Đi dây tín hiệu nhanh, RF, dòng lớn",
+            "Kiểm soát nhiễu EMC, tản nhiệt",
+            "Rà soát thiết kế có sẵn trước khi đặt mạch",
+            "Xuất Gerber, BOM, toạ độ linh kiện"
+          ]
+        },
+        {
+          "name": "Bản mẫu, sản xuất",
+          "icon": "probe",
+          "items": [
+            "Đặt mạch, hàn SMD, lắp từng bo",
+            "Đo kiểm, dò lỗi bằng oscilloscope",
+            "Vỏ hộp 3D, in 3D, chuẩn bị khuôn",
+            "Đồ gá kiểm thử cho loạt nhỏ",
+            "Tối ưu BOM, tìm linh kiện thay thế"
+          ]
+        }
+      ],
+      "send": "Chức năng mong muốn, kích thước, nguồn cấp và số lượng dự kiến",
+      "out": "Tệp thiết kế, Gerber, BOM và bản mẫu đã đo kiểm",
+      "tools": [ "KiCad", "Altium Designer", "EasyEDA", "LTspice", "Fusion 360" ]
+    },
+    {
+      "id": "nhung",
+      "label": "Hệ thống nhúng",
+      "title": "Hệ thống nhúng và vi điều khiển",
+      "body": "Firmware thời gian thực, vận hành bền bỉ, tự phục hồi sau sự cố và cập nhật từ xa. Driver được viết riêng khi thư viện có sẵn chưa đáp ứng.",
+      "does": [
+        "Driver ngoại vi, ngắt, DMA, timer",
+        "Đa nhiệm thời gian thực với FreeRTOS",
+        "Bootloader, OTA, watchdog",
+        "Tối ưu điện năng cho thiết bị dùng pin"
+      ],
+      "bg": "#0a1c5c",
+      "hue": "#5b9dff",
+      "field": "Phần cứng",
+      "groups": [
+        {
+          "name": "Firmware",
+          "icon": "code",
+          "items": [
+            "Lập trình STM32, ESP32, nRF52, RP2040",
+            "Đa nhiệm thời gian thực: FreeRTOS, Zephyr",
+            "Bootloader, cập nhật từ xa, tự quay lui",
+            "Watchdog, ghi log, tự phục hồi sau lỗi",
+            "Chuyển firmware sang dòng chip mới"
+          ]
+        },
+        {
+          "name": "Ngoại vi, giao tiếp",
+          "icon": "plug",
+          "items": [
+            "UART, SPI, I2C, CAN, RS-485, USB",
+            "Driver cảm biến, màn hình, động cơ, bộ nhớ",
+            "Ngắt, DMA, timer cho tín hiệu nhanh",
+            "Giao diện cảm ứng với LVGL",
+            "Ghép phần cứng, phần mềm, dò lỗi trên bo"
+          ]
+        },
+        {
+          "name": "Tối ưu, Linux nhúng",
+          "icon": "bolt",
+          "items": [
+            "Ngủ sâu, đo dòng theo từng kịch bản",
+            "Giảm bộ nhớ, tăng tốc vòng điều khiển",
+            "Raspberry Pi, Jetson, dịch vụ nền",
+            "Kiosk, gateway, hộp xử lý tại chỗ",
+            "Kiểm thử tự động trên thiết bị thật"
+          ]
+        }
+      ],
+      "send": "Sơ đồ mạch hoặc bo mẫu, mô tả chức năng, datasheet linh kiện",
+      "out": "Firmware, tài liệu mã nguồn, hướng dẫn nạp và cập nhật",
+      "tools": [ "STM32", "ESP32", "nRF52", "FreeRTOS", "Zephyr", "PlatformIO" ]
+    },
+    {
+      "id": "iot",
+      "label": "Kết nối IoT",
+      "title": "Hạ tầng kết nối IoT",
+      "body": "Dữ liệu từ hiện trường về trung tâm, lệnh điều khiển trở lại thiết bị, toàn tuyến được mã hoá. Khi mất mạng, thiết bị lưu tạm và đồng bộ lại ngay khi có kết nối.",
+      "does": [
+        "Chọn công nghệ sóng theo tầm phủ và pin",
+        "Gateway, broker, mã hoá TLS",
+        "Quản lý và cấu hình thiết bị từ xa",
+        "Lưu tạm, đồng bộ khi có mạng"
+      ],
+      "bg": "#04344d",
+      "hue": "#2fe3ff",
+      "field": "IoT",
+      "groups": [
+        {
+          "name": "Thiết bị, mạng cảm biến",
+          "icon": "iot",
+          "items": [
+            "Wi-Fi, BLE, Zigbee, LoRa, 4G theo tầm phủ",
+            "Nút cảm biến chạy pin, tiết kiệm điện",
+            "Gateway thu thập, lọc, xử lý tại chỗ",
+            "Lưu tạm khi mất mạng, tự đồng bộ lại",
+            "Định vị tài sản bằng GPS, BLE beacon"
+          ]
+        },
+        {
+          "name": "Máy chủ, dữ liệu",
+          "icon": "server",
+          "items": [
+            "Broker MQTT, phân quyền, mã hoá TLS",
+            "Cơ sở dữ liệu chuỗi thời gian",
+            "Cấu hình, cập nhật thiết bị từ xa",
+            "API cho web, app và phần mềm khác",
+            "Cài trên máy chủ riêng hoặc đám mây"
+          ]
+        },
+        {
+          "name": "Theo dõi, điều khiển",
+          "icon": "chart",
+          "items": [
+            "Dashboard thời gian thực, biểu đồ, bản đồ",
+            "Cảnh báo qua Zalo, Telegram, email, SMS",
+            "Điều khiển từ xa, hẹn giờ, kịch bản",
+            "Tích hợp Home Assistant, ESPHome",
+            "Báo cáo theo ngày, tuần, tháng"
+          ]
+        }
+      ],
+      "send": "Thông số cần đo, số điểm đo, vị trí lắp và tình trạng mạng",
+      "out": "Thiết bị, máy chủ, dashboard và tài khoản quản trị",
+      "tools": [ "MQTT", "LoRa", "Zigbee", "Home Assistant", "InfluxDB", "Grafana" ]
+    },
+    {
+      "id": "tu-dong-hoa",
+      "label": "Tự động hoá",
+      "title": "Tự động hoá nhà máy, nhà ở và nông nghiệp",
+      "body": "Một nguyên tắc cho mọi quy mô: đo chính xác, quyết định tại chỗ, đóng cắt an toàn và hiển thị rõ ràng cho người vận hành.",
+      "does": [
+        "Công nghiệp: PLC, HMI, SCADA",
+        "Smart home: chiếu sáng, rèm, an ninh, điện năng",
+        "Smart garden: tưới, dinh dưỡng, vi khí hậu",
+        "Tủ điện điều khiển, liên động an toàn"
+      ],
+      "bg": "#04393a",
+      "hue": "#2ff0b0",
+      "field": "Tự động hoá",
+      "groups": [
+        {
+          "name": "Nhà máy",
+          "icon": "tu-dong-hoa",
+          "items": [
+            "Lập trình PLC Siemens, Mitsubishi",
+            "HMI, SCADA, cảnh báo, báo cáo theo ca",
+            "Tủ điện, liên động an toàn, bản vẽ đấu nối",
+            "Servo, biến tần, động cơ bước",
+            "Nâng cấp máy cũ, theo dõi OEE, sản lượng"
+          ]
+        },
+        {
+          "name": "Smart home",
+          "icon": "home",
+          "items": [
+            "Chiếu sáng, rèm, điều hoà theo kịch bản",
+            "Khoá cửa, camera, cảm biến an ninh",
+            "Đo và tiết kiệm điện năng",
+            "Điều khiển bằng app, giọng nói",
+            "Vẫn chạy tại chỗ khi mất Internet"
+          ]
+        },
+        {
+          "name": "Smart garden, nhà kính",
+          "icon": "leaf",
+          "items": [
+            "Tưới theo độ ẩm đất và lịch",
+            "Châm dinh dưỡng, đo EC và pH",
+            "Quạt, phun sương, lưới che theo vi khí hậu",
+            "Chia khu, theo dõi từ xa",
+            "Nguồn mặt trời cho vườn xa điện lưới"
+          ]
+        }
+      ],
+      "send": "Quy trình vận hành, danh sách thiết bị, ảnh tủ điện hoặc mặt bằng",
+      "out": "Tủ điện, chương trình điều khiển, bản vẽ và hướng dẫn vận hành",
+      "tools": [ "Siemens S7", "Mitsubishi FX", "HMI Weintek", "Modbus RTU", "Home Assistant" ]
+    },
+    {
+      "id": "phan-mem",
+      "label": "Web, app, tool",
+      "title": "Phần mềm cho web, di động và máy tính",
+      "body": "Dashboard trên trình duyệt, ứng dụng di động và công cụ Windows, Linux, macOS giao tiếp trực tiếp với thiết bị. Giao diện tinh gọn, dữ liệu theo thời gian thực.",
+      "does": [
+        "Dashboard thời gian thực, trang quản trị",
+        "Ứng dụng Android, iOS từ một mã nguồn",
+        "Công cụ desktop qua USB, COM, LAN",
+        "API, cơ sở dữ liệu, bộ cài đặt"
+      ],
+      "bg": "#141a6b",
+      "hue": "#8a96ff",
+      "field": "Phần mềm",
+      "groups": [
+        {
+          "name": "Website, dashboard",
+          "icon": "globe",
+          "items": [
+            "Website doanh nghiệp, tối ưu tìm kiếm",
+            "Dashboard thời gian thực, biểu đồ, bản đồ",
+            "Trang quản trị, phân quyền, quy trình duyệt",
+            "Cổng khách hàng, đặt lịch, bán hàng",
+            "Vừa mọi cỡ màn hình, tải nhanh"
+          ]
+        },
+        {
+          "name": "App, phần mềm máy tính",
+          "icon": "phone",
+          "items": [
+            "App Android, iOS từ một mã nguồn",
+            "Quét mã, Bluetooth, bản đồ, thông báo đẩy",
+            "Phần mềm Windows, Linux, macOS",
+            "Kết nối thiết bị qua USB, COM, LAN",
+            "Bộ cài đặt, tự cập nhật phiên bản"
+          ]
+        },
+        {
+          "name": "API, hạ tầng",
+          "icon": "server",
+          "items": [
+            "REST, WebSocket, tích hợp ERP, thanh toán",
+            "Thiết kế dữ liệu, tối ưu truy vấn",
+            "Đăng nhập, phân quyền, nhật ký thao tác",
+            "Docker, CI/CD, giám sát máy chủ",
+            "Sao lưu tự động, kịch bản khôi phục"
+          ]
+        }
+      ],
+      "send": "Danh sách chức năng, nhóm người dùng, giao diện bạn thích",
+      "out": "Phần mềm chạy thật, tài khoản quản trị và tài liệu",
+      "tools": [ "Next.js", "React", "Flutter", "Node.js", "PostgreSQL", "Docker" ]
+    },
+    {
+      "id": "ai",
+      "label": "Trí tuệ nhân tạo",
+      "title": "Trí tuệ nhân tạo cho công việc",
+      "body": "Hình ảnh, giấy tờ, giọng nói và tài liệu đều trở thành dữ liệu dùng được. AI được đặt đúng điểm tiêu tốn thời gian, vận hành trên đám mây hoặc ngay trên thiết bị.",
+      "does": [
+        "Thị giác máy, OCR tiếng Việt",
+        "Xử lý âm thanh, ghi âm thành văn bản",
+        "Trợ lý tri thức, agent nghiệp vụ",
+        "TinyML trên vi điều khiển"
+      ],
+      "bg": "#2b1268",
+      "hue": "#c08bff",
+      "field": "AI",
+      "groups": [
+        {
+          "name": "Trợ lý, agent",
+          "icon": "llm",
+          "items": [
+            "Hỏi đáp trên tài liệu nội bộ, có trích nguồn",
+            "Chatbot khách hàng, chuyển người khi cần",
+            "Agent đọc email, nhập liệu, lập báo cáo",
+            "Tích hợp Claude, OpenAI, mô hình nội bộ",
+            "Kết nối dữ liệu công ty qua API, MCP"
+          ]
+        },
+        {
+          "name": "Mô hình riêng",
+          "icon": "ai",
+          "items": [
+            "Thu thập, gán nhãn, làm sạch dữ liệu",
+            "Huấn luyện phân loại, nhận diện, dự báo",
+            "Phát hiện bất thường: rung, nhiệt, điện năng",
+            "Dự báo nhu cầu, tồn kho, sản lượng",
+            "Đo độ chính xác trên dữ liệu của bạn"
+          ]
+        },
+        {
+          "name": "Triển khai, vận hành",
+          "icon": "mcu",
+          "items": [
+            "TinyML trên vi điều khiển",
+            "Chạy ngoại tuyến trên Jetson, máy nội bộ",
+            "Tối ưu tốc độ và chi phí gọi mô hình",
+            "Bộ kiểm thử chất lượng câu trả lời",
+            "Bảo vệ dữ liệu riêng, ghi nhật ký sử dụng"
+          ]
+        }
+      ],
+      "send": "Vài chục mẫu dữ liệu thật và kết quả bạn mong muốn",
+      "out": "Mô hình hoặc trợ lý chạy thật, báo cáo độ chính xác, hướng dẫn",
+      "tools": [ "Claude API", "OpenAI API", "PyTorch", "Ollama", "TensorFlow Lite Micro" ]
+    },
+    {
+      "id": "robotics",
+      "label": "STEM, robotics",
+      "title": "Robotics và giáo dục STEM",
+      "body": "Nền tảng robot dễ tháo lắp, dễ sửa chữa, đi cùng giáo trình từ khối lệnh trực quan đến điều khiển PID.",
+      "does": [
+        "Robot dò line, tránh vật, cánh tay gắp",
+        "Bộ kit riêng: mạch và khung in 3D",
+        "Giáo trình theo lứa tuổi",
+        "Huấn luyện đội thi robot"
+      ],
+      "bg": "#46163f",
+      "hue": "#ff8a5c",
+      "field": "Robotics",
+      "groups": [
+        {
+          "name": "Robot, cơ điện tử",
+          "icon": "robotics",
+          "items": [
+            "Dò line, tránh vật, điều khiển PID",
+            "Cánh tay gắp, động học, phối hợp camera",
+            "Xe tự hành ROS 2, lập bản đồ, định vị",
+            "Mạch điều khiển, driver động cơ, nguồn pin",
+            "Khung in 3D, cắt laser, dễ tháo lắp"
+          ]
+        },
+        {
+          "name": "Bộ kit, giáo trình",
+          "icon": "book",
+          "items": [
+            "Bộ kit riêng cho trường, trung tâm",
+            "Giáo trình từ khối lệnh đến Python, C++",
+            "Phiếu bài tập, slide, video hướng dẫn",
+            "Bài học IoT, AI cho học sinh",
+            "Tài liệu lắp ráp, danh mục linh kiện"
+          ]
+        },
+        {
+          "name": "Phòng lab, cuộc thi",
+          "icon": "cup",
+          "items": [
+            "Tư vấn thiết bị, bố trí phòng STEM",
+            "Tập huấn giáo viên, hỗ trợ tiết đầu",
+            "Huấn luyện đội thi: kỹ thuật, chiến thuật",
+            "Workshop, ngày hội trải nghiệm",
+            "Bảo trì, thay thế bộ kit định kỳ"
+          ]
+        }
+      ],
+      "send": "Lứa tuổi, số học sinh, thời lượng và ngân sách thiết bị",
+      "out": "Robot hoặc bộ kit, giáo trình và buổi hướng dẫn sử dụng",
+      "tools": [ "Arduino", "micro:bit", "Scratch", "ROS 2", "Raspberry Pi" ]
+    },
+    {
+      "id": "dao-tao",
+      "label": "Đào tạo",
+      "title": "Đào tạo kỹ thuật và tin học văn phòng",
+      "body": "Tri thức được chuyển giao trọn vẹn để đội ngũ của bạn tự vận hành. Nội dung xây trên chính công việc của người học.",
+      "does": [
+        "Embedded, IoT, PCB từ nền tảng",
+        "Excel, Word, PowerPoint chuyên nghiệp",
+        "Ứng dụng AI trong công việc hằng ngày",
+        "Tài liệu, video, bài tập đi kèm"
+      ],
+      "bg": "#3b1a63",
+      "hue": "#ffd166",
+      "field": "Robotics",
+      "groups": [
+        {
+          "name": "Kỹ thuật",
+          "icon": "code",
+          "items": [
+            "Lập trình nhúng C, STM32, ESP32, FreeRTOS",
+            "IoT từ cảm biến đến dashboard",
+            "Thiết kế PCB với KiCad, Altium",
+            "PLC, HMI cho người mới",
+            "Python, xử lý số liệu, tự động hoá"
+          ]
+        },
+        {
+          "name": "Tin học văn phòng, AI",
+          "icon": "excel",
+          "items": [
+            "Excel: hàm, Pivot, Power Query",
+            "Power BI, báo cáo quản trị",
+            "Word đúng chuẩn, PowerPoint thuyết phục",
+            "Dùng AI để soạn thảo, tra cứu, tổng hợp",
+            "Tự làm tool nhỏ cho công việc của mình"
+          ]
+        },
+        {
+          "name": "Cách tổ chức lớp",
+          "icon": "people",
+          "items": [
+            "Kèm riêng, nhóm nhỏ hoặc cả phòng ban",
+            "Trực tiếp hoặc trực tuyến",
+            "Bài học lấy từ công việc của người học",
+            "Bài tập, đồ án cuối khoá có nhận xét",
+            "Giải đáp sau khoá học"
+          ]
+        }
+      ],
+      "send": "Số người học, trình độ hiện tại và mục tiêu sau khoá",
+      "out": "Chương trình, tài liệu và tệp thực hành",
+      "tools": [ "STM32", "ESP32", "KiCad", "Python", "Excel", "Power BI" ]
+    },
+    {
+      "id": "nghien-cuu",
+      "label": "Nghiên cứu, đồ án",
+      "title": "Nghiên cứu, đồ án và hiện thực hoá ý tưởng",
+      "body": "Đồng hành cùng sinh viên, học viên cao học, nghiên cứu sinh và nhà sáng lập, đi từ ý tưởng ban đầu đến mô hình chạy được và số liệu đo được.",
+      "does": [
+        "Đồ án tốt nghiệp, luận văn, luận án",
+        "Nghiên cứu khoa học, cuộc thi sáng tạo",
+        "Nguyên mẫu cho ý tưởng khởi nghiệp",
+        "Thực nghiệm, thu thập và phân tích dữ liệu"
+      ],
+      "bg": "#063a55",
+      "hue": "#4ff5d8",
+      "field": "Phần cứng",
+      "groups": [
+        {
+          "name": "Đồ án, luận văn, luận án",
+          "icon": "dao-tao",
+          "items": [
+            "Định hướng đề tài, phạm vi, kế hoạch",
+            "Hướng dẫn dựng mô hình, viết chương trình",
+            "Góp ý bố cục, hình vẽ, trích dẫn",
+            "Slide, video trình diễn, luyện phản biện",
+            "Giải thích để bạn làm chủ toàn bộ đề tài"
+          ]
+        },
+        {
+          "name": "Thực nghiệm, số liệu",
+          "icon": "nghien-cuu",
+          "items": [
+            "Bộ thí nghiệm, thiết bị đo chuyên dụng",
+            "Thu thập, đồng bộ, hiệu chuẩn tín hiệu",
+            "Mô phỏng MATLAB, Simulink, Gazebo",
+            "Lọc nhiễu, thống kê, học máy",
+            "Đồ thị, bảng số liệu theo chuẩn bài báo"
+          ]
+        },
+        {
+          "name": "Ý tưởng, khởi nghiệp",
+          "icon": "idea",
+          "items": [
+            "Đánh giá khả thi, khảo sát giải pháp có sẵn",
+            "Nguyên mẫu để thử với người dùng",
+            "Bản MVP để kiểm chứng và gọi vốn",
+            "Bản vẽ, hồ sơ kỹ thuật, poster",
+            "Lộ trình từ mẫu thử đến loạt nhỏ"
+          ]
+        }
+      ],
+      "send": "Đề cương, yêu cầu của giảng viên hoặc mô tả ý tưởng",
+      "out": "Mô hình chạy được, bộ số liệu và tài liệu kỹ thuật",
+      "tools": [ "MATLAB", "Simulink", "Gazebo", "Python", "Jupyter", "LaTeX" ]
+    }
+  ],
+  "others": [
+    {
+      "id": "thi-giac",
+      "label": "Thị giác máy, ảnh",
+      "title": "Thị giác máy và xử lý hình ảnh",
+      "hue": "#ff7fb8",
+      "field": "AI",
+      "body": "Camera trở thành một cảm biến: đếm, đo, so sánh và báo lỗi theo tiêu chí bạn đặt ra. Hình ảnh được xử lý ngay tại chỗ hoặc trên máy chủ.",
+      "groups": [
+        {
+          "name": "Kiểm tra sản phẩm",
+          "icon": "inspect",
+          "items": [
+            "Vết xước, móp, thiếu linh kiện",
+            "Đo kích thước, góc, vị trí sau hiệu chuẩn",
+            "Đếm, phân loại sản phẩm, nông sản",
+            "Kiểm tra nhãn, hạn dùng, mã lô",
+            "Xuất tín hiệu loại sản phẩm lỗi về PLC"
+          ]
+        },
+        {
+          "name": "Giám sát, nhận diện",
+          "icon": "camera",
+          "items": [
+            "Biển số xe, QR, mã vạch, Data Matrix",
+            "Đồ bảo hộ, vùng cấm, khói lửa",
+            "Bám theo đối tượng, đếm lượt ra vào",
+            "Ghép nhiều camera, cảnh báo tức thời",
+            "Kết nối camera IP có sẵn"
+          ]
+        },
+        {
+          "name": "Xử lý ảnh, video",
+          "icon": "image",
+          "items": [
+            "Tách nền, cắt, nén, đổi định dạng hàng loạt",
+            "Đóng dấu, đổi tên, sắp xếp theo nội dung",
+            "Khử nhiễu, làm nét, tăng độ phân giải",
+            "Chỉnh méo, ghép ảnh, cân màu",
+            "Cắt, nén, trích khung hình từ video"
+          ]
+        }
+      ],
+      "send": "Ảnh hoặc video mẫu, gồm cả trường hợp đạt và lỗi",
+      "out": "Phần mềm nhận diện, cấu hình camera và đèn, báo cáo độ chính xác",
+      "tools": [ "OpenCV", "YOLO", "PyTorch", "Jetson", "FFmpeg", "Pillow" ]
+    },
+    {
+      "id": "ocr",
+      "label": "OCR, chứng từ",
+      "title": "OCR và số hoá chứng từ",
+      "hue": "#3fe8c0",
+      "field": "Văn phòng",
+      "body": "Giấy tờ, ảnh chụp và bản scan trở thành dữ liệu có cấu trúc. Trường nào máy chưa chắc chắn sẽ được đánh dấu để người kiểm tra.",
+      "groups": [
+        {
+          "name": "Chứng từ kế toán",
+          "icon": "receipt",
+          "items": [
+            "Hoá đơn, phiếu thu, phiếu xuất kho",
+            "Đọc từng dòng hàng, đơn giá, thuế",
+            "Đối chiếu tổng tiền, cảnh báo sai lệch",
+            "Nhận diện nhiều mẫu hoá đơn khác nhau",
+            "Xuất Excel hoặc đẩy vào phần mềm kế toán"
+          ]
+        },
+        {
+          "name": "Tài liệu, biểu mẫu",
+          "icon": "ocr",
+          "items": [
+            "Scan tiếng Việt thành Word, PDF tìm kiếm được",
+            "Bảng biểu sang Excel, giữ hàng và cột",
+            "Phiếu khảo sát, đơn từ, biểu mẫu in sẵn",
+            "Giấy tờ, danh thiếp, tách đúng trường",
+            "Chữ viết tay, có bước người kiểm duyệt"
+          ]
+        },
+        {
+          "name": "Kho hồ sơ, thiết bị đo",
+          "icon": "folder",
+          "items": [
+            "Tự đặt tên, phân loại, lập chỉ mục",
+            "Tìm theo nội dung trong toàn bộ kho",
+            "Nhận tệp từ thư mục, máy scan, email",
+            "Đọc công tơ, đồng hồ, màn hình HMI",
+            "Che thông tin nhạy cảm trước khi chia sẻ"
+          ]
+        }
+      ],
+      "send": "10 đến 20 bản scan đại diện cho từng loại giấy tờ",
+      "out": "Phần mềm xử lý, tệp dữ liệu mẫu, tỷ lệ đọc đúng theo từng trường",
+      "tools": [ "Tesseract", "PaddleOCR", "VietOCR", "Claude API", "Excel" ]
+    },
+    {
+      "id": "am-thanh",
+      "label": "Âm thanh, giọng nói",
+      "title": "Xử lý âm thanh và giọng nói",
+      "hue": "#ffb64d",
+      "field": "Văn phòng",
+      "body": "Ghi âm, cuộc họp và tiếng máy móc được chuyển thành văn bản, cảnh báo hoặc lệnh điều khiển.",
+      "groups": [
+        {
+          "name": "Lời nói thành văn bản",
+          "icon": "mic",
+          "items": [
+            "Cuộc họp, phỏng vấn, bài giảng tiếng Việt",
+            "Tách từng người nói, kèm mốc thời gian",
+            "Biên bản: tóm tắt, quyết định, việc cần làm",
+            "Phụ đề SRT, song ngữ, khớp thời gian",
+            "Chạy ngoại tuyến với nội dung cần bảo mật"
+          ]
+        },
+        {
+          "name": "Làm sạch, tạo giọng",
+          "icon": "sound",
+          "items": [
+            "Khử ồn, giảm vang, cân âm lượng",
+            "Cắt khoảng lặng, ghép, đổi định dạng",
+            "Giọng đọc cho thông báo, tổng đài, học liệu",
+            "Thuyết minh, lồng tiếng cho video",
+            "Xử lý hàng loạt tệp theo thư mục"
+          ]
+        },
+        {
+          "name": "Nhận biết âm thanh",
+          "icon": "am-thanh",
+          "items": [
+            "Ra lệnh bằng giọng nói trên ESP32-S3",
+            "Từ khoá đánh thức, phản hồi tại chỗ",
+            "Phát hiện vòng bi hỏng, rò khí",
+            "Đo độ ồn, cảnh báo vượt ngưỡng",
+            "Phân tích phổ, lưu mẫu để so sánh"
+          ]
+        }
+      ],
+      "send": "Tệp ghi âm mẫu, số người nói và mục đích sử dụng",
+      "out": "Văn bản, phụ đề, tệp âm thanh đã xử lý hoặc thiết bị nhận lệnh",
+      "tools": [ "Whisper", "pyannote", "FFmpeg", "librosa", "ESP32-S3" ]
+    },
+    {
+      "id": "van-phong",
+      "label": "Slide, Word, Excel",
+      "title": "Slide, Word, Excel và tài liệu văn phòng",
+      "hue": "#9be86a",
+      "field": "Văn phòng",
+      "body": "Slide, văn bản và bảng tính được làm đúng chuẩn trình bày, dễ sửa về sau và tự cập nhật khi số liệu đổi.",
+      "groups": [
+        {
+          "name": "Slide, Word",
+          "icon": "van-phong",
+          "items": [
+            "Slide báo cáo, đề xuất, gọi vốn, đồ án",
+            "Vẽ lại biểu đồ, sơ đồ, hình minh hoạ",
+            "Mục lục, đánh số, trích dẫn tự động",
+            "Mẫu văn bản, slide theo thương hiệu",
+            "Sửa lỗi định dạng tài liệu dài"
+          ]
+        },
+        {
+          "name": "Excel, báo cáo",
+          "icon": "excel",
+          "items": [
+            "Kho, công nợ, chấm công, định mức",
+            "Công thức, Pivot, Power Query",
+            "Dashboard Excel, Power BI, Google Sheets",
+            "Kiểm tra, sửa lỗi bảng tính có sẵn",
+            "Macro VBA, Office Scripts một nút bấm"
+          ]
+        },
+        {
+          "name": "Tài liệu hàng loạt",
+          "icon": "copy",
+          "items": [
+            "Hợp đồng, giấy mời, chứng nhận từ một mẫu",
+            "Tự điền dữ liệu từ Excel vào Word",
+            "Chuyển đổi PDF, Word, Excel, slide, ảnh",
+            "Gộp, tách, đánh số trang, đóng dấu PDF",
+            "Thiết lập Microsoft 365, Google Workspace"
+          ]
+        }
+      ],
+      "send": "Tệp hiện có, mẫu bạn thích và hạn cần dùng",
+      "out": "Tệp gốc chỉnh sửa được, bản PDF và hướng dẫn ngắn",
+      "tools": [ "Excel", "Word", "PowerPoint", "Power BI", "Power Query", "VBA" ]
+    },
+    {
+      "id": "tool",
+      "label": "Tool tự động hoá",
+      "title": "Tool và tự động hoá công việc",
+      "hue": "#ff9d5c",
+      "field": "Phần mềm",
+      "body": "Việc lặp lại mỗi ngày được giao cho máy. Bạn bấm một nút hoặc đặt lịch, phần còn lại tự chạy và báo kết quả.",
+      "groups": [
+        {
+          "name": "Tool theo yêu cầu",
+          "icon": "tool",
+          "items": [
+            "Một tệp chạy trên Windows, Linux, macOS",
+            "Đổi tên, gộp, tách, phân loại tệp hàng loạt",
+            "Đọc, ghi Excel, PDF, Word, ảnh",
+            "Nạp firmware, cấu hình, kiểm tra thiết bị",
+            "Giao diện gọn, không cần cài thêm gì"
+          ]
+        },
+        {
+          "name": "Tự động thao tác",
+          "icon": "cursor",
+          "items": [
+            "Đăng nhập, điền form, tải báo cáo",
+            "Điều khiển phần mềm không có API",
+            "Thu thập dữ liệu công khai theo lịch",
+            "Kiểm thử web, phần mềm tự động",
+            "Ghi nhật ký, chụp màn hình khi có lỗi"
+          ]
+        },
+        {
+          "name": "Kết nối, nhắc việc",
+          "icon": "share",
+          "items": [
+            "Luồng n8n, Power Automate, Make",
+            "Bot Telegram, Zalo tra cứu, nhận lệnh",
+            "Báo cáo tự gửi đúng giờ, đúng người",
+            "Đồng bộ Excel, Google Sheets, ERP, CRM",
+            "Nhắc hạn hợp đồng, công nợ, bảo trì"
+          ]
+        }
+      ],
+      "send": "Video hoặc ảnh chụp từng bước bạn đang làm bằng tay",
+      "out": "Tool dùng được ngay và hướng dẫn một trang",
+      "tools": [ "Python", "Playwright", "Selenium", "n8n", "Power Automate", "AutoHotkey" ]
+    }
+  ],
+  "order": [
+    "phan-cung",
+    "nhung",
+    "iot",
+    "tu-dong-hoa",
+    "phan-mem",
+    "ai",
+    "thi-giac",
+    "ocr",
+    "am-thanh",
+    "van-phong",
+    "tool",
+    "robotics",
+    "dao-tao",
+    "nghien-cuu"
+  ]
+}

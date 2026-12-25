@@ -1,0 +1,97 @@
+{
+  "services": [
+    {
+      "name": "Bảo hành",
+      "body": "Khắc phục lỗi thiết kế, lắp ráp và phần mềm thuộc phạm vi đã nghiệm thu.",
+      "items": [
+        "Sửa chữa, thay thế phần cứng lỗi",
+        "Vá lỗi firmware và phần mềm",
+        "Tra cứu theo số sê-ri thiết bị",
+        "Báo cáo nguyên nhân gốc"
+      ]
+    },
+    {
+      "name": "Bảo trì định kỳ",
+      "body": "Giữ hệ thống ổn định và an toàn trong suốt vòng đời.",
+      "items": [
+        "Kiểm tra, vệ sinh, hiệu chuẩn cảm biến",
+        "Cập nhật firmware, thư viện",
+        "Kiểm tra tủ điện, đầu nối, pin",
+        "Biên bản tình trạng sau mỗi lần"
+      ]
+    },
+    {
+      "name": "Hỗ trợ kỹ thuật",
+      "body": "Một đầu mối duy nhất cho mọi câu hỏi vận hành.",
+      "items": [
+        "Điện thoại, Zalo, email",
+        "Chẩn đoán và xử lý từ xa",
+        "Kỹ thuật tại chỗ khi cần",
+        "Theo dõi yêu cầu đến khi hoàn tất"
+      ]
+    },
+    {
+      "name": "Giám sát từ xa",
+      "body": "Phát hiện bất thường trước khi gây gián đoạn.",
+      "items": [
+        "Theo dõi trạng thái thiết bị",
+        "Cảnh báo pin, sóng, nhiệt độ",
+        "Nhật ký vận hành tập trung",
+        "Báo cáo sức khoẻ hệ thống"
+      ]
+    },
+    {
+      "name": "Bảo mật, sao lưu",
+      "body": "Bảo vệ dữ liệu và quyền truy cập.",
+      "items": [
+        "Bản vá bảo mật cho máy chủ",
+        "Sao lưu tự động, diễn tập phục hồi",
+        "Rà soát tài khoản, phân quyền",
+        "Gia hạn chứng chỉ, tên miền"
+      ]
+    },
+    {
+      "name": "Nâng cấp, mở rộng",
+      "body": "Hệ thống phát triển cùng quy mô của bạn.",
+      "items": [
+        "Thêm thiết bị, tính năng, địa điểm",
+        "Tích hợp ERP, MES, dịch vụ khác",
+        "Tối ưu hiệu năng, chi phí",
+        "Chuyển đổi nền tảng"
+      ]
+    },
+    {
+      "name": "Linh kiện, dự phòng",
+      "body": "Rút ngắn thời gian dừng khi có hỏng hóc.",
+      "items": [
+        "Bộ thiết bị dự phòng cấu hình sẵn",
+        "Thay thế linh kiện ngừng sản xuất",
+        "Lưu trữ hồ sơ thiết kế, bản nạp",
+        "Sản xuất bổ sung theo lô nhỏ"
+      ]
+    },
+    {
+      "name": "Đào tạo vận hành",
+      "body": "Đội ngũ của bạn tự tin làm chủ hệ thống.",
+      "items": [
+        "Hướng dẫn cho nhân sự mới",
+        "Tài liệu, video thao tác",
+        "Quy trình xử lý sự cố thường gặp",
+        "Bồi dưỡng khi có tính năng mới"
+      ]
+    }
+  ],
+  "priority": [
+    {
+      "name": "Hệ thống ngừng hoạt động",
+      "level": 3,
+      "how": "Ưu tiên cao nhất. Xử lý từ xa ngay khi tiếp nhận, có mặt tại chỗ nếu cần."
+    },
+    {
+      "name": "Một chức năng gặp lỗi",
+      "level": 2,
+      "how": "Đưa phương án tạm thời để tiếp tục vận hành, sau đó phát hành bản sửa."
+    },
+    { "name": "Câu hỏi, yêu cầu nhỏ", "level": 1, "how": "Giải đáp theo thứ tự, gộp vào đợt cập nhật gần nhất." }
+  ]
+}

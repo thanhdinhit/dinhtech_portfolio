@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Đồ án tốt nghiệp",
+    "who": "Sinh viên cao đẳng, đại học",
+    "topics": [
+      "Định hướng đề tài vừa sức, có tính ứng dụng",
+      "Hướng dẫn thiết kế mạch, firmware, phần mềm",
+      "Hoàn thiện mô hình trình diễn",
+      "Rà soát kỹ thuật trước khi nộp",
+      "Luyện phản biện trước hội đồng"
+    ]
+  },
+  {
+    "name": "Luận văn thạc sĩ",
+    "who": "Học viên cao học",
+    "topics": [
+      "Thiết kế hệ thống thực nghiệm",
+      "Mô phỏng, hiện thực thuật toán",
+      "Thu thập và làm sạch dữ liệu",
+      "Dựng lại phương pháp đã công bố để so sánh",
+      "Trực quan hoá kết quả"
+    ]
+  },
+  {
+    "name": "Luận án tiến sĩ",
+    "who": "Nghiên cứu sinh",
+    "topics": [
+      "Thiết bị đo, bộ thí nghiệm chuyên biệt",
+      "Phần mềm xử lý tín hiệu, học máy",
+      "Thực nghiệm lặp lại được, quản lý dữ liệu",
+      "Tối ưu tốc độ tính toán",
+      "Công cụ dựng hình cho công bố"
+    ]
+  },
+  {
+    "name": "Nghiên cứu khoa học",
+    "who": "Giảng viên, nhóm nghiên cứu",
+    "topics": [
+      "Nguyên mẫu chứng minh ý tưởng",
+      "Trạm thu thập dữ liệu hiện trường",
+      "Phân tích số liệu, thống kê",
+      "Tài liệu kỹ thuật cho thuyết minh đề tài",
+      "Phần mềm chuyển giao cho phòng lab"
+    ]
+  },
+  {
+    "name": "Cuộc thi sáng tạo",
+    "who": "Đội thi sinh viên, học sinh",
+    "topics": [
+      "Chọn bài toán, đánh giá tính mới",
+      "Dựng sản phẩm dự thi",
+      "Kịch bản trình diễn, video",
+      "Luyện thuyết trình, trả lời giám khảo",
+      "Phương án dự phòng khi trình diễn"
+    ]
+  },
+  {
+    "name": "Ý tưởng khởi nghiệp",
+    "who": "Nhà sáng lập, nhóm sản phẩm",
+    "topics": [
+      "Đánh giá khả thi kỹ thuật",
+      "Ước tính chi phí sản xuất",
+      "Bản MVP để thử với người dùng",
+      "Lộ trình từ mẫu thử đến loạt nhỏ",
+      "Tài liệu kỹ thuật cho nhà đầu tư"
+    ]
+  }
+]

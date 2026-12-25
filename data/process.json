@@ -1,0 +1,129 @@
+{
+  "stages": [
+    { "name": "Phác thảo", "body": "Làm rõ nhu cầu, người dùng và bối cảnh sử dụng từ một nét vẽ tay." },
+    { "name": "Thiết kế", "body": "Mô hình 3D, kiến trúc điện tử, linh kiện và chi phí dự kiến." },
+    { "name": "Nguyên mẫu", "body": "Mạch mẫu chạy thật, đo kiểm và hiệu chỉnh trên dữ liệu thực." },
+    { "name": "Sản phẩm", "body": "Vỏ hoàn thiện, phần mềm đi kèm, sẵn sàng đến tay người dùng." }
+  ],
+  "steps": [
+    {
+      "name": "Tiếp nhận",
+      "body": "Ghi nhận mục tiêu, bối cảnh và ràng buộc của dự án. Ký thoả thuận bảo mật khi cần.",
+      "out": "Bản tóm tắt yêu cầu"
+    },
+    {
+      "name": "Khảo sát, tư vấn",
+      "body": "Khảo sát hiện trường và dữ liệu, đánh giá tính khả thi, so sánh các phương án kỹ thuật.",
+      "out": "Đánh giá khả thi, kiến trúc đề xuất"
+    },
+    {
+      "name": "Đề xuất, hợp đồng",
+      "body": "Thống nhất phạm vi, tiến độ, chi phí theo từng mốc và tiêu chí nghiệm thu.",
+      "out": "Báo giá, kế hoạch, hợp đồng",
+      "gate": "Bạn duyệt phạm vi và chi phí"
+    },
+    {
+      "name": "Thiết kế, nguyên mẫu",
+      "body": "Thiết kế mạch, giao diện và mô hình dữ liệu. Nguyên mẫu kiểm chứng sớm những điểm rủi ro nhất.",
+      "out": "Hồ sơ thiết kế, nguyên mẫu chạy được",
+      "gate": "Bạn duyệt nguyên mẫu"
+    },
+    {
+      "name": "Phát triển, tích hợp",
+      "body": "Hoàn thiện phần cứng, firmware, phần mềm và AI theo chu kỳ ngắn, trình diễn tiến độ định kỳ.",
+      "out": "Bản dựng và báo cáo từng chu kỳ"
+    },
+    {
+      "name": "Kiểm thử, nghiệm thu",
+      "body": "Kiểm thử chức năng, tải, mất điện, mất mạng. Đối chiếu từng tiêu chí đã thống nhất.",
+      "out": "Báo cáo kiểm thử, biên bản nghiệm thu",
+      "gate": "Bạn ký nghiệm thu"
+    },
+    {
+      "name": "Triển khai, bàn giao",
+      "body": "Lắp đặt, đưa vào vận hành và đào tạo người sử dụng.",
+      "out": "Tài liệu, tài khoản quản trị, buổi đào tạo"
+    },
+    {
+      "name": "Bảo hành, đồng hành",
+      "body": "Theo dõi vận hành, xử lý sự cố và nâng cấp khi nhu cầu thay đổi.",
+      "out": "Phiếu bảo hành, kế hoạch bảo trì"
+    }
+  ],
+  "models": [
+    {
+      "name": "Trọn gói",
+      "icon": "machine",
+      "body": "Một hợp đồng từ khảo sát đến vận hành.",
+      "when": "Bạn cần hệ thống hoàn chỉnh và muốn một bên chịu trách nhiệm toàn bộ.",
+      "get": [
+        "Khảo sát, thiết kế, lắp đặt, đào tạo",
+        "Kế hoạch và báo giá chia theo mốc",
+        "Nghiệm thu, bảo hành theo hợp đồng"
+      ],
+      "fee": "Cố định theo phạm vi, thanh toán theo mốc",
+      "start": "Buổi khảo sát yêu cầu"
+    },
+    {
+      "name": "Theo hạng mục",
+      "icon": "phan-cung",
+      "body": "Đặt đúng phần bạn đang thiếu.",
+      "when": "Bạn đã có đội ngũ hoặc thiết kế, chỉ cần thêm một phần chuyên sâu.",
+      "get": [
+        "Một phần rõ ràng: PCB, firmware, dashboard, mô hình AI",
+        "Tài liệu ghép nối với phần còn lại",
+        "Kết quả kiểm thử của hạng mục"
+      ],
+      "fee": "Báo giá riêng cho từng hạng mục",
+      "start": "Gửi yêu cầu hoặc tệp hiện có"
+    },
+    {
+      "name": "Đồng hành theo tháng",
+      "icon": "app",
+      "body": "Quỹ giờ kỹ thuật cho sản phẩm đang phát triển.",
+      "when": "Yêu cầu thay đổi thường xuyên, cần người theo sát lâu dài.",
+      "get": [
+        "Số giờ kỹ thuật thống nhất trước mỗi tháng",
+        "Danh sách việc và báo cáo tiến độ định kỳ",
+        "Sửa lỗi, nâng cấp, thêm tính năng"
+      ],
+      "fee": "Phí theo tháng, theo số giờ đã chọn",
+      "start": "Chốt danh sách việc tháng đầu"
+    },
+    {
+      "name": "Tư vấn chuyên môn",
+      "icon": "llm",
+      "body": "Một ý kiến độc lập trước khi bạn đầu tư.",
+      "when": "Bạn đang chọn công nghệ, so sánh nhà cung cấp hoặc muốn kiểm tra một thiết kế.",
+      "get": [ "Đánh giá kiến trúc, rủi ro và chi phí", "Báo cáo ngắn kèm khuyến nghị", "Buổi trao đổi với đội của bạn" ],
+      "fee": "Theo buổi hoặc theo báo cáo",
+      "start": "Gửi câu hỏi và tài liệu liên quan"
+    },
+    {
+      "name": "Đào tạo, chuyển giao",
+      "icon": "dao-tao",
+      "body": "Để đội ngũ của bạn tự làm chủ.",
+      "when": "Bạn muốn nhân sự tự vận hành, tự sửa và tự phát triển tiếp.",
+      "get": [
+        "Chương trình soạn theo công việc thật",
+        "Thực hành trên bo mạch, dữ liệu của bạn",
+        "Tài liệu, bài tập, giải đáp sau khoá"
+      ],
+      "fee": "Theo buổi, theo lớp hoặc theo khoá",
+      "start": "Khảo sát trình độ và mục tiêu"
+    },
+    {
+      "name": "Cùng phát triển sản phẩm",
+      "icon": "nghien-cuu",
+      "body": "Biến một ý tưởng thành sản phẩm bán được.",
+      "when": "Bạn có thị trường hoặc vốn, cần người phụ trách kỹ thuật lâu dài.",
+      "get": [
+        "Nguyên mẫu để thử với người dùng",
+        "Lộ trình từ mẫu thử đến loạt nhỏ",
+        "Thoả thuận rõ đóng góp và quyền lợi"
+      ],
+      "fee": "Thoả thuận riêng cho từng sản phẩm",
+      "start": "Buổi trao đổi về ý tưởng, thị trường"
+    }
+  ]
+}

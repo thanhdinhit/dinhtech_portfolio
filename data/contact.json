@@ -1,0 +1,12 @@
+{
+  "isSample": true,
+  "email": "ten-cua-ban@example.com",
+  "phone": "0900 555 000",
+  "zalo": "https://example.com/zalo",
+  "area": "",
+  "facebook": "https://example.com/facebook",
+  "tiktok": "https://example.com/tiktok",
+  "youtube": "https://example.com/youtube",
+  "linkedin": "https://example.com/linkedin",
+  "github": "https://example.com/github"
+}

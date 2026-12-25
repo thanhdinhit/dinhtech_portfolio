@@ -1,0 +1,129 @@
+[
+  {
+    "lang": "C++",
+    "where": "ESP32 đọc cảm biến, đóng bơm, báo về MQTT",
+    "code": [
+      "constexpr int CAM_BIEN = 34, BOM = 26;",
+      "bool bom = false;",
+      "",
+      "void loop() {",
+      "  int doAm = map(analogRead(CAM_BIEN), 3200, 1400, 0, 100);",
+      "",
+      "  if (doAm < 35) bom = true;",
+      "  if (doAm > 60) bom = false;",
+      "",
+      "  digitalWrite(BOM, bom);",
+      "  mqtt.publish(\"vuon/1/do-am\", String(doAm).c_str());",
+      "  delay(1000);",
+      "}"
+    ]
+  },
+  {
+    "lang": "C",
+    "where": "STM32 chạy FreeRTOS, mỗi việc một task",
+    "code": [
+      "void TaskTuoi(void *arg) {",
+      "  GPIO_PinState bom = GPIO_PIN_RESET;",
+      "",
+      "  for (;;) {",
+      "    HAL_ADC_Start(&hadc1);",
+      "    HAL_ADC_PollForConversion(&hadc1, 10);",
+      "    uint32_t doAm = 100 - HAL_ADC_GetValue(&hadc1) * 100 / 4095;",
+      "",
+      "    if (doAm < 35) bom = GPIO_PIN_SET;",
+      "    if (doAm > 60) bom = GPIO_PIN_RESET;",
+      "",
+      "    HAL_GPIO_WritePin(BOM_GPIO_Port, BOM_Pin, bom);",
+      "    vTaskDelay(pdMS_TO_TICKS(1000));",
+      "  }",
+      "}"
+    ]
+  },
+  {
+    "lang": "Structured Text",
+    "where": "PLC trong tủ điện, có trễ để bơm không đóng ngắt liên tục",
+    "code": [
+      "TreBat(IN := DoAm < 35.0, PT := T#5s);",
+      "TreTat(IN := DoAm > 60.0, PT := T#5s);",
+      "",
+      "IF TreBat.Q AND NOT QuaTai THEN",
+      "  Bom := TRUE;",
+      "ELSIF TreTat.Q OR QuaTai THEN",
+      "  Bom := FALSE;",
+      "END_IF;"
+    ]
+  },
+  {
+    "lang": "Python",
+    "where": "Mô hình dự báo độ ẩm 6 giờ tới để tưới đúng lúc",
+    "code": [
+      "@app.get(\"/vuon/{id}/du-bao\")",
+      "async def du_bao(id: int):",
+      "    lich_su = await db.fetch(SQL_24H, id)",
+      "    mua = await thoi_tiet(id)",
+      "",
+      "    x = tao_dac_trung(lich_su, mua)",
+      "    am_6h = float(model.predict(x)[0])",
+      "",
+      "    return {\"am_6h\": am_6h, \"nen_tuoi\": am_6h < 35}"
+    ]
+  },
+  {
+    "lang": "TypeScript",
+    "where": "Dashboard web hiện trạng thái và cho bật bơm bằng tay",
+    "code": [
+      "export function TheVuon({ id }: { id: number }) {",
+      "  const { doAm, bom } = useMqtt<Vuon>(`vuon/${id}/#`);",
+      "",
+      "  return (",
+      "    <Card tone={doAm < 35 ? \"canh-bao\" : \"on-dinh\"}>",
+      "      <Gauge value={doAm} min={0} max={100} />",
+      "      <Switch checked={bom} onChange={(b) => dieuKhien(id, b)} />",
+      "    </Card>",
+      "  );",
+      "}"
+    ]
+  },
+  {
+    "lang": "Dart",
+    "where": "App Flutter, bật bơm từ điện thoại",
+    "code": [
+      "StreamBuilder<Vuon>(",
+      "  stream: mqtt.theoDoi('vuon/1'),",
+      "  builder: (context, snap) => SwitchListTile(",
+      "    title: Text('Độ ẩm ${snap.data?.doAm ?? '--'}%'),",
+      "    value: snap.data?.bom ?? false,",
+      "    onChanged: (bat) => mqtt.gui('vuon/1/bom', bat),",
+      "  ),",
+      ")"
+    ]
+  },
+  {
+    "lang": "C#",
+    "where": "Tool Windows nạp ngưỡng tưới qua cổng COM",
+    "code": [
+      "private async void NutNap_Click(object s, RoutedEventArgs e)",
+      "{",
+      "    using var cong = new SerialPort(ChonCong.Text, 115200);",
+      "    cong.Open();",
+      "    cong.WriteLine($\"SET BAT={NguongBat.Value} TAT={NguongTat.Value}\");",
+      "",
+      "    TrangThai.Text = await Task.Run(cong.ReadLine);",
+      "}"
+    ]
+  },
+  {
+    "lang": "SQL",
+    "where": "TimescaleDB: số phút bơm chạy mỗi ngày trong tuần",
+    "code": [
+      "SELECT time_bucket('1 day', ts)            AS ngay,",
+      "       count(*) FILTER (WHERE bom) / 60.0  AS phut_bom,",
+      "       round(avg(do_am), 1)                AS do_am_tb",
+      "FROM   so_do",
+      "WHERE  vuon_id = 1",
+      "  AND  ts > now() - INTERVAL '7 days'",
+      "GROUP  BY ngay",
+      "ORDER  BY ngay;"
+    ]
+  }
+]

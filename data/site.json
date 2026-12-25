@@ -1,0 +1,99 @@
+{
+  "title": "DinhTech | Thiết kế mạch, IoT, tự động hoá, phần mềm và AI",
+  "description": "DinhTech: thiết kế phần cứng, hệ thống nhúng, IoT, tự động hoá, phần mềm, AI, robotics, đào tạo và hỗ trợ nghiên cứu, đồ án.",
+  "share": "DinhTech, kiến tạo hệ thống thông minh từ bản mạch đến AI",
+  "hero": {
+    "lead": "Kiến tạo hệ thống thông minh",
+    "shine": "từ bản mạch đến AI",
+    "body": "Phần cứng, IoT, tự động hoá, phần mềm, thị giác máy và công cụ văn phòng cùng vận hành trong một hệ sinh thái. DinhTech là đầu mối kỹ thuật cho toàn bộ vòng đời sản phẩm.",
+    "bg": "#07133a",
+    "hue": "#35dcff"
+  },
+  "menu": [
+    [ "he-sinh-thai", "Hệ sinh thái" ],
+    [ "dich-vu", "Dịch vụ" ],
+    [ "du-an", "Dự án" ],
+    [ "cong-nghe", "Công nghệ" ],
+    [ "quy-trinh", "Quy trình" ],
+    [ "nghien-cuu-do-an", "Nghiên cứu" ],
+    [ "ho-tro", "Hỗ trợ" ],
+    [ "dao-tao-lop", "Đào tạo" ],
+    [ "bai-viet", "Bài viết" ]
+  ],
+  "footer": [
+    [ "dich-vu", "Dịch vụ" ],
+    [ "du-an", "Dự án" ],
+    [ "san-pham", "Sản phẩm" ],
+    [ "quy-trinh", "Quy trình" ],
+    [ "hop-tac", "Hợp tác" ],
+    [ "nghien-cuu-do-an", "Nghiên cứu" ],
+    [ "ho-tro", "Hỗ trợ" ],
+    [ "bai-viet", "Bài viết" ],
+    [ "gioi-thieu", "Giới thiệu" ],
+    [ "lien-he", "Liên hệ" ]
+  ],
+  "sections": {
+    "he-sinh-thai": {
+      "title": "Một hệ sinh thái, dữ liệu chạy xuyên suốt",
+      "lead": "Chọn một tình huống để xem đường đi của dữ liệu, hoặc bấm vào từng nút để mở dịch vụ tương ứng."
+    },
+    "dich-vu": {
+      "title": "Danh mục dịch vụ",
+      "lead": "Chọn một lĩnh vực để xem từng việc cụ thể, thứ cần chuẩn bị và kết quả nhận về. Các lĩnh vực ghép được với nhau thành một giải pháp trọn gói."
+    },
+    "du-an": {
+      "title": "Dự án",
+      "lead": "Bấm vào thẻ để mở trang web, mã nguồn, video hoặc hồ sơ. Nút Chi tiết trình bày bài toán và cách giải quyết."
+    },
+    "san-pham": {
+      "title": "Sản phẩm sẵn có",
+      "lead": "Thiết bị, phần mềm và khoá học dùng được ngay, có thể chỉnh theo nhu cầu riêng."
+    },
+    "xu-ly-du-lieu": {
+      "title": "Hình ảnh, giấy tờ, giọng nói thành báo cáo",
+      "lead": "Thị giác máy, OCR và xử lý âm thanh biến dữ liệu thô thành slide, bảng Excel và văn bản Word dùng được ngay."
+    },
+    "cong-nghe": {
+      "title": "Nền tảng công nghệ",
+      "lead": "Sáu lớp ghép lại thành một hệ thống. Chọn một lớp để xem các công nghệ đang dùng."
+    },
+    "ngon-ngu": {
+      "title": "Một bài toán, tám ngôn ngữ",
+      "lead": "Cùng một logic tưới tự động trên từng lớp của hệ thống: từ vi điều khiển đặt trong đất đến truy vấn phân tích dữ liệu."
+    },
+    "y-tuong": {
+      "title": "Biến ý tưởng thành hiện thực",
+      "lead": "Kéo thanh trượt để theo dõi một thiết bị đi từ nét vẽ tay đến sản phẩm."
+    },
+    "quy-trinh": {
+      "title": "Quy trình triển khai dự án",
+      "lead": "Tám bước, ba điểm duyệt. Dự án chỉ đi tiếp khi bạn đồng ý với kết quả của chặng trước."
+    },
+    "hop-tac": {
+      "title": "Hình thức hợp tác",
+      "lead": "Chọn cách làm việc hợp với bạn lúc này. Có thể bắt đầu bằng một hạng mục nhỏ rồi mở rộng sau."
+    },
+    "nghien-cuu-do-an": {
+      "title": "Nghiên cứu và đồ án",
+      "lead": "Hướng dẫn phương pháp, xây dựng mô hình và thực nghiệm cho sinh viên, học viên cao học, nghiên cứu sinh và nhóm nghiên cứu."
+    },
+    "ho-tro": {
+      "title": "Đồng hành sau bàn giao",
+      "lead": "Bảo hành, bảo trì và hỗ trợ kỹ thuật trong suốt vòng đời hệ thống."
+    },
+    "dao-tao-lop": {
+      "title": "Đào tạo qua thực nghiệm",
+      "lead": "Một bài học về điều khiển PID. Thay đổi hai hệ số và quan sát robot bám vạch, dao động hoặc rời khỏi quỹ đạo."
+    },
+    "bai-viet": {
+      "title": "Bài viết",
+      "lead": "Kinh nghiệm chọn công nghệ và chuẩn bị dự án, viết cho người sắp đặt làm một hệ thống."
+    },
+    "gioi-thieu": {
+      "title": "Người đồng hành cùng bạn",
+      "lead": "Làm việc trực tiếp với kỹ sư thực hiện, và lời đáp cho những câu hỏi thường gặp trước khi bắt đầu."
+    },
+    "danh-gia": { "title": "Khách hàng nói gì", "lead": "" },
+    "lien-he": { "title": "Bắt đầu dự án của bạn", "lead": "Chọn lĩnh vực và mô tả ngắn, nội dung liên hệ sẽ được soạn sẵn." }
+  }
+}

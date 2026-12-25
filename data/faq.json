@@ -1,0 +1,30 @@
+[
+  {
+    "q": "Chi phí được tính thế nào?",
+    "a": "Theo phạm vi, số lượng và mức độ hoàn thiện. Bạn nhận báo giá chia theo từng mốc trước khi ký hợp đồng. Nếu phạm vi thay đổi, chi phí mới được thống nhất trước khi làm tiếp."
+  },
+  {
+    "q": "Tôi chỉ có ý tưởng, chưa có tài liệu kỹ thuật thì bắt đầu ra sao?",
+    "a": "Hãy mô tả vấn đề cần giải quyết, nơi sử dụng và ngân sách dự kiến. Bước khảo sát sẽ làm rõ phần còn lại, bạn nhận về đánh giá khả thi và kiến trúc đề xuất."
+  },
+  {
+    "q": "Bao lâu thì có bản chạy thử?",
+    "a": "Tuỳ khối lượng. Phần mềm thường có bản thử sớm hơn thiết bị, vì bo mạch cần thời gian sản xuất và lắp ráp. Mốc cụ thể nằm trong kế hoạch gửi kèm báo giá."
+  },
+  {
+    "q": "Có nhận phần việc nhỏ không?",
+    "a": "Có. Bạn có thể đặt riêng một hạng mục: vẽ PCB, viết firmware, làm một tool Excel hoặc rà soát thiết kế có sẵn."
+  },
+  {
+    "q": "Ý tưởng và dữ liệu của tôi có được giữ kín không?",
+    "a": "Thoả thuận bảo mật có thể ký trước khi bạn gửi tài liệu. Dự án chỉ được giới thiệu trên trang này khi bạn đồng ý."
+  },
+  {
+    "q": "Bàn giao gồm những gì?",
+    "a": "Sản phẩm, tài liệu, tài khoản quản trị và buổi đào tạo. Phạm vi mã nguồn, tệp thiết kế và quyền sở hữu được ghi rõ trong hợp đồng."
+  },
+  {
+    "q": "Có làm hộ đồ án, luận văn không?",
+    "a": "Không viết thay. DinhTech hướng dẫn phương pháp, hỗ trợ dựng mô hình và thực nghiệm. Tác giả tự phân tích, tự viết và tự bảo vệ công trình của mình."
+  }
+]
