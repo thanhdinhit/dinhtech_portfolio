@@ -1,3 +1,4 @@
+# Tệp gốc là scripts/workflow.yml, deploy.bat tự chép sang .github/workflows/deploy.yml. Muốn sửa thì sửa tệp gốc.
 name: Deploy lên GitHub Pages
 
 on:
@@ -47,4 +48,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

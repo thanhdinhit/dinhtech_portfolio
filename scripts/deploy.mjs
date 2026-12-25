@@ -4,7 +4,7 @@
 //   deploy.bat test                chỉ build thử và kiểm tra, không đẩy gì lên mạng
 //   deploy.bat check               kiểm tra trang đang chạy trên github.io
 import { spawnSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,10 +58,41 @@ while (!repo) {
 }
 const site = siteOf(repo), web = `https://github.com/${repo.owner}/${repo.repo}`;
 
+// ---------- hỏi GitHub về lần build ----------
+const FLOW = ".github/workflows/deploy.yml";
+const gh = mode !== "test" && has("gh") && run("gh", ["auth", "status"]).status === 0;
+/** Trả về null khi không hỏi được: repo riêng tư mà chưa đăng nhập gh, hết lượt hỏi, hoặc mất mạng. */
+async function api(path) {
+  const url = `https://api.github.com/repos/${repo.owner}/${repo.repo}/${path}`;
+  try {
+    if (gh) { const r = run("gh", ["api", url.slice("https://api.github.com/".length)]); return r.status === 0 ? JSON.parse(r.stdout) : null; }
+    const r = await fetch(url, { headers: { accept: "application/vnd.github+json" } });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+/** Lần chạy workflow đăng trang của một commit. false: chưa có, null: không hỏi được. */
+const runOf = async (sha) => { const r = await api(`actions/runs?head_sha=${sha}`); return r && (r.workflow_runs.find((x) => x.path.startsWith(FLOW)) ?? false); };
+/** Bước bị lỗi và lời giải thích của GitHub. */
+async function reason(r) {
+  const job = (await api(`actions/runs/${r.id}/jobs`))?.jobs.find((j) => j.conclusion === "failure");
+  const notes = job ? (await api(`check-runs/${job.id}/annotations`)) ?? [] : [];
+  return { step: job?.steps?.find((s) => s.conclusion === "failure")?.name ?? "", why: notes.filter((n) => n.annotation_level === "failure").map((n) => n.message).join("\n  "), url: r.html_url };
+}
+const explain = ({ step, why, url }) => (/billing|payment|spending limit/i.test(why)
+  ? `GitHub đang khoá Actions của tài khoản này vì vấn đề thanh toán, nên trang không được build.
+  GitHub báo: ${why}
+  1. Mở https://github.com/settings/billing , xem thông báo rồi cập nhật hoặc gỡ phương thức thanh toán bị lỗi
+  2. Không thấy khoản nào cần xử lý thì gửi yêu cầu tại https://support.github.com/contact
+  3. Mở khoá xong, chạy lại deploy.bat. Mã đã ở trên GitHub, không mất gì`
+  : `GitHub build không thành công${step ? ` ở bước "${step}"` : ""}.${why ? `\n  ${why}` : ""}\n  Xem chi tiết: ${url}`);
+
 if (mode === "check") {
   say(`Kiểm tra ${site}`);
   const { count, bad } = await verifySite(site);
-  if (bad.length) { bad.slice(0, 12).forEach((b) => console.error(`  ${b}`)); stop(`trang chưa đúng. Xem ${web}/actions`); }
+  if (bad.length) { bad.slice(0, 12).forEach((b) => console.error(`  ${b}`)); 
+    const last = (await api("actions/runs?branch=main&per_page=1"))?.workflow_runs[0];
+    stop(last?.conclusion === "failure" ? explain(await reason(last)) : `trang chưa đúng. Xem ${web}/actions`);
+  }
   console.log(`  Trang chạy đủ ${count} tệp: mã, kiểu chữ, hình và cảnh 3D.`);
   process.exit(0);
 }
@@ -92,6 +123,9 @@ if (!out(git("log", "-1", "--format=%H"))) {
   const typed = await ask(`\nEmail ghi trong lịch sử Git, hiện công khai trên GitHub.\n  Enter để dùng địa chỉ ẩn ${hidden}${mail ? `\n  hoặc gõ "may" để dùng ${mail}` : ""}\n  hoặc nhập email khác: `);
   git("config", "user.email", typed === "may" && mail ? mail : typed.includes("@") ? typed : hidden);
 }
+// Thư mục .github dễ bị sót khi chép dự án sang máy khác. Thiếu nó thì GitHub không build gì cả
+const flow = join(root, FLOW), flowDir = dirname(flow), lf = (f) => readFileSync(f, "utf8").replaceAll("\r\n", "\n"), source = join(root, "scripts", "workflow.yml");
+if (!existsSync(flow) || lf(flow) !== lf(source)) { mkdirSync(flowDir, { recursive: true }); writeFileSync(flow, lf(source)); console.log(`  Đã tạo lại ${FLOW} từ scripts/workflow.yml`); }
 const branch = out(git("symbolic-ref", "--short", "HEAD"));
 if (branch !== "main") stop(`đang ở nhánh "${branch}". Trang chỉ được đăng từ nhánh main, chuyển nhánh rồi chạy lại.`);
 git("add", "-A");
@@ -102,7 +136,6 @@ if (git("diff", "--cached", "--quiet").status !== 0) {
 } else say("Không có thay đổi mới");
 
 // ---------- repo và Pages ----------
-const gh = has("gh") && run("gh", ["auth", "status"]).status === 0;
 const first = git("ls-remote", "--heads", "origin", "main");
 const isNew = first.status !== 0 || !out(first);
 if (first.status !== 0 && gh) {
@@ -119,36 +152,71 @@ const enablePages = () => gh && (run("gh", ["api", "-X", "POST", `repos/${repo.o
 // Bật Pages trước khi đẩy mã để lần chạy đầu tiên của GitHub Actions thành công luôn
 if (isNew && !enablePages() && !noWait) await pagesByHand();
 
-say(`Đẩy mã lên ${web}`);
-const push = run("git", ["push", "-u", "origin", "main"], { stdio: ["inherit", "inherit", "pipe"] });
-if (push.status !== 0) {
-  console.error(push.stderr);
-  if (/non-fast-forward|fetch first|rejected/.test(push.stderr)) stop("trên GitHub có thay đổi mà máy này chưa có. Chạy: git pull --rebase origin main, rồi chạy lại deploy.bat. Script không ghi đè lịch sử trên GitHub.");
-  stop("không đẩy được mã. Kiểm tra tên repo và đăng nhập GitHub trên máy này.");
+// ---------- ghép thay đổi có sẵn trên GitHub, ví dụ tệp vừa tạo trên trang web của GitHub ----------
+const head = () => out(git("rev-parse", "HEAD"));
+if (!isNew && git("fetch", "-q", "origin", "main").status === 0) {
+  const news = out(git("log", "--format=  - %s", "HEAD..origin/main"));
+  if (news) {
+    say("Trên GitHub có thay đổi mà máy này chưa có"); console.log(news);
+    if (!/^[cyCY]/.test(await ask("Lấy về và ghép với bản trên máy? (c/k): "))) stop("chưa đẩy gì lên GitHub.");
+    if (git("rebase", "origin/main").status !== 0) { git("rebase", "--abort"); stop("hai bên cùng sửa một chỗ nên không tự ghép được, bản trên máy vẫn nguyên. Chạy: git pull --rebase origin main, sửa các chỗ trùng rồi chạy lại deploy.bat."); }
+    console.log("  Đã ghép xong.");
+  }
 }
-console.log("  Xong. GitHub đang build và đăng trang.");
+// Hai workflow cùng đăng lên Pages thì cái chạy sau đè cái chạy trước
+for (const f of readdirSync(flowDir).filter((n) => /\.ya?ml$/.test(n) && n !== "deploy.yml" && lf(join(flowDir, n)).includes("actions/deploy-pages"))) {
+  console.log(`\n.github/workflows/${f} cũng đăng lên Pages và sẽ đè lên trang của bạn.`);
+  if (!/^[cyCY]/.test(await ask("Xoá tệp này? (c/k): "))) stop("chưa đẩy gì lên GitHub. Chỉ giữ một workflow đăng trang rồi chạy lại.");
+  git("rm", "-q", "-f", `.github/workflows/${f}`); git("commit", "-m", `Bỏ workflow ${f}`);
+}
+
+const again = () => git("commit", "--allow-empty", "-m", "Chạy lại GitHub Pages");
+const send = () => {
+  const push = run("git", ["push", "-u", "origin", "main"], { stdio: ["inherit", "inherit", "pipe"] });
+  if (push.status === 0) return;
+  console.error(push.stderr);
+  if (/`workflow` scope/.test(push.stderr)) stop("tài khoản đăng nhập trên máy chưa có quyền sửa workflow. Có GitHub CLI thì chạy: gh auth refresh -h github.com -s workflow. Không có thì mở Credential Manager của Windows, xoá mục git:https://github.com, chạy lại deploy.bat và đăng nhập bằng trình duyệt.");
+  if (/non-fast-forward|fetch first|rejected/.test(push.stderr)) stop("trên GitHub vừa có thay đổi mới. Chạy lại deploy.bat để lấy về. Script không ghi đè lịch sử trên GitHub.");
+  stop("không đẩy được mã. Kiểm tra tên repo và đăng nhập GitHub trên máy này.");
+};
+
+say(`Đẩy mã lên ${web}`);
+// Mã không đổi mà lần build trước hỏng: cần một commit mới thì GitHub mới build lại
+if (!isNew && head() === out(git("rev-parse", "origin/main"))) { const old = await runOf(head()); if (old === false || (old?.status === "completed" && old.conclusion !== "success")) again(); }
+send();
+console.log("  Xong.");
 if (noWait) process.exit(0);
 
-// ---------- chờ trang lên và kiểm tra ----------
-const live = async (minutes) => {
-  for (const end = Date.now() + minutes * 60000; Date.now() < end; ) {
-    await new Promise((r) => setTimeout(r, 10000));
+// ---------- chờ GitHub build, rồi kiểm tra trang ----------
+const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
+/** null: không theo dõi được, "": build xong, còn lại là lỗi. */
+async function watch(sha) {
+  for (let start = Date.now(), miss = 0; ; await sleep(20)) {
+    const r = await runOf(sha), waited = (Date.now() - start) / 1000;
+    if (r?.status === "completed") return r.conclusion === "success" ? "" : reason(r);
+    if (r === null && ++miss > 2) return null;
+    if (r === false && waited > 90) return { step: "", why: `GitHub không chạy workflow nào. Mở ${web}/settings/actions, chọn "Allow all actions and reusable workflows", rồi chạy lại deploy.bat.`, url: `${web}/actions` };
+    if (waited > 900) return null;
     process.stdout.write(".");
-    const r = await verifySite(site);
-    if (!r.bad.length) return r.count;
   }
-  return 0;
-};
-say(`Chờ ${site}`);
-let n = await live(isNew ? 4 : 2);
-if (!n && isNew) {
-  console.log(`\nTrang chưa lên. Thường là do Pages chưa được bật cho repo.`);
-  await pagesByHand();
-  git("commit", "--allow-empty", "-m", "Chạy lại GitHub Pages");
-  if (git("push", "origin", "main").status !== 0) stop(`không đẩy được mã. Vào ${web}/actions và bấm Re-run.`);
-  n = await live(5);
 }
-if (!n) stop(`trang chưa sẵn sàng. Xem tiến trình tại ${web}/actions, sau đó chạy: deploy.bat check`);
+say("Chờ GitHub build và đăng trang (thường 2 đến 4 phút)");
+let result = await watch(head());
+if (result && /configure-pages|deploy-pages/.test(result.step)) {
+  console.log("\nPages chưa được bật đúng cho repo.");
+  if (!enablePages()) await pagesByHand();
+  again(); send();
+  result = await watch(head());
+}
+if (result) stop(explain(result));
+
+say(`Kiểm tra ${site}`);
+let n = 0;
+for (const end = Date.now() + (result === null ? 6 : 3) * 60000; !n && Date.now() < end; ) {
+  const r = await verifySite(site);
+  if (!r.bad.length) n = r.count; else { process.stdout.write("."); await sleep(10); }
+}
+if (!n) stop(`trang chưa sẵn sàng. Kiểm tra Pages đang chọn nguồn GitHub Actions tại ${web}/settings/pages, xem tiến trình tại ${web}/actions, sau đó chạy: deploy.bat check`);
 console.log(`\n\nTrang đã chạy: ${site}\n  Kiểm tra đủ ${n} tệp: mã, kiểu chữ, hình và cảnh 3D.`);
-if (!isNew) console.log("  Nếu vẫn thấy bản cũ, chờ thêm khoảng một phút rồi tải lại trang.");
+console.log("  Nếu vẫn thấy bản cũ, chờ thêm khoảng một phút rồi tải lại trang.");
 process.exit(0);
