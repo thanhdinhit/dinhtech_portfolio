@@ -60,7 +60,7 @@ echo.
 
 :DEPLOY
 echo Dang deploy project len Vercel...
-cd /d "%~dp0"
+cd /d "%~dp0\.."
 vercel --prod
 
 if errorlevel 1 (
