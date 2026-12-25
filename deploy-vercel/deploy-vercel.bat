@@ -73,7 +73,7 @@ echo.
 echo =======================================================
 echo DEPLOY THANH CONG!
 echo.
-echo - Truy cap tai: https://your-project.vercel.app
+echo - Truy cap tai: https://portfolio-e8yigjav9-dinh-nt1.vercel.app
 echo - Quan ly tai: https://vercel.com/dashboard
 echo =======================================================
 
