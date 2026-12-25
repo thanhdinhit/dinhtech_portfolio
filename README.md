@@ -17,25 +17,61 @@ Cần Node.js 20.9 trở lên. Trên Windows, nhấn đúp `run.bat`: cài gói,
 
 Trên macOS, Linux: `npm install`, rồi `npm run dev` (http://localhost:3000), hoặc `npm run build` và `npm run preview`.
 
-## Đưa lên github.io
+## Đưa lên GitHub Pages
 
-Cần thêm Git. Tạo repo trống, để **public** (tài khoản GitHub miễn phí chỉ có Pages cho repo public), rồi chạy:
+### 1. Web tĩnh (HTML, CSS, JS thuần)
 
-```bat
-.\deploy.bat test                    :: build thử và kiểm tra, không đẩy gì lên mạng
-.\deploy.bat tai-khoan/ten-repo      :: lần đầu
-.\deploy.bat                         :: các lần sau
-.\deploy.bat check                   :: kiểm tra trang đang chạy
+Cách nhanh nhất đểdeploy trang tĩnh:
+
+1. Tạo repository mới trên GitHub tên `<username>.github.io` (để Public).
+2. Đẩy code lên nhánh main (đảm bảo có file `index.html` ở thư mục gốc):
+
+```bash
+git init
+git add .
+git commit -m "init"
+git branch -M main
+git remote add origin https://github.com/<username>/<username>.github.io.git
+git push -u origin main
 ```
 
-macOS, Linux: `sh deploy.sh` với cùng tham số.
+3. Vào **Settings → Pages**, ở mục **Build and deployment** chọn **Deploy from a branch** → chọn nhánh `main` và thư mục `/` (root) → Save. Chờ vài phút rồi mở `https://<username>.github.io`.
 
-Lần đầu, vào repo trên GitHub, **Settings > Pages > Source**, chọn **GitHub Actions**. Nếu máy có [GitHub CLI](https://cli.github.com) đã đăng nhập, script tự tạo repo và bật mục này.
+---
+
+### 2. Next.js / React / Vue / Vite (dự án này)
+
+Dự án này dùng Next.js, nên cáchdeploy là dùng **GitHub Actions**:
+
+1. Tạo repository trống (có thể tên tùy chọn, ví dụ `portfolio`).
+2. Đẩy code lên nhánh `main`:
+```bash
+git init
+git add .
+git commit -m "init"
+git branch -M main
+git remote add origin https://github.com/<username>/<repo>.git
+git push -u origin main
+```
+3. Vào **Settings → Pages**, ở mục **Build and deployment** chọn **Deploy from a branch** → chọn nhánh `main` và thư mục `/` (root) → Save.
+4. Script `.github/workflows/deploy.yml` sẽ tự build vàdeploy trang khi có commit mới.
 
 | Tên repo | Địa chỉ trang |
 | --- | --- |
-| `tai-khoan.github.io` | `https://tai-khoan.github.io/` |
-| tên khác, ví dụ `portfolio` | `https://tai-khoan.github.io/portfolio/` |
+| `<username>.github.io` | `https://<username>.github.io/` |
+| `<username>/<repo>` | `https://<username>.github.io/<repo>/` |
+
+Lần đầu, nhấn **Settings > Pages > Source**, chọn **GitHub Actions**. Nếu có [GitHub CLI](https://cli.github.com) đã đăng nhập, script `deploy.bat` sẽ tự tạo repo và bật mục này.
+
+Cách chạy deploy:
+```bat
+.\deploy.bat test        :: build thử và kiểm tra, không đẩy gì lên mạng
+.\deploy.bat tai-khoan/ten-repo  :: lần đầu (định nghĩa repo)
+.\deploy.bat             :: các lần sau
+.\deploy.bat check       :: kiểm tra trang đang chạy
+```
+
+macOS, Linux: `sh deploy.sh` với cùng tham số.
 
 Script build với đúng đường dẫn con, kiểm tra mọi ảnh, font, mã đều có và đúng chữ hoa chữ thường, sau đó mới đẩy mã lên nhánh `main`. Workflow `.github/workflows/deploy.yml` build lại trên GitHub, kiểm tra lần nữa rồi đưa trang lên. Script không bao giờ đẩy đè: nếu trên GitHub có thay đổi lạ, nó dừng và báo.
 
