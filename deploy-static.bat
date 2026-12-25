@@ -1,5 +1,5 @@
 @echo off
-rem Deploy web tĩnh (HTML/CSS/JS) lên GitHub Pages <username>.github.io
+rem Deploy web tĩnh (HTML/CSS/JS) lên GitHub Pages
 chcp 65001 >nul
 title Deploy Web Tĩnh - GitHub Pages
 
@@ -11,7 +11,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Nhap username GitHub cua ban (VD: dinhtech):
+echo Nhap username GitHub cua ban (VD: dinhtech_portfolio):
 set /p GITHUB_USER="Username: "
 
 if "%GITHUB_USER%"=="" (
@@ -50,12 +50,10 @@ git push -u origin main
 echo.
 echo =======================================================
 echo DA PUSH THANH CONG!
-echo Repo: %REMOTE_URL%
+echo Repo: https://github.com/%GITHUB_USER%/%REPO_NAME%.git
 echo Tai trang: https://%GITHUB_USER%.github.io
 echo =======================================================
 echo.
-echo Lang Settings -> Pages tren GitHub:
-echo - Settings > Pages
 echo - Chon "Deploy from a branch"
 echo - Chon nhung: "main" branch, "root" folder
 echo - Save
